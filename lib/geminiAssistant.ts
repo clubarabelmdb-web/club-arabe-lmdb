@@ -102,13 +102,21 @@ export async function genererReponseGemini(
           name.startsWith("models/") &&
           !/image|audio|embedding/i.test(name)
       );
-    const modelesPrisEnCharge = [
+    const modelesPrioritaires = [
       "models/gemini-3-flash-preview",
       "models/gemini-3.1-pro-preview",
     ];
-    modelesDisponibles = modelesPrisEnCharge.filter((name) =>
-      modelesAvecGeneration.includes(name)
-    );
+    const prioriteModele = (name: string) => {
+      const prioritaire = modelesPrioritaires.indexOf(name);
+      if (prioritaire !== -1) return prioritaire;
+      if (/flash/i.test(name)) return /preview/i.test(name) ? 3 : 2;
+      if (/pro/i.test(name)) return /preview/i.test(name) ? 5 : 4;
+      return 6;
+    };
+    modelesDisponibles = modelesAvecGeneration.sort((a, b) => {
+      const differencePriorite = prioriteModele(a) - prioriteModele(b);
+      return differencePriorite || a.localeCompare(b);
+    });
   } catch (error) {
     console.error("Impossible de lire la liste des modèles Gemini :", error);
     throw new GeminiAssistantError("Google Gemini a renvoyé une liste de modèles invalide.", 502);
