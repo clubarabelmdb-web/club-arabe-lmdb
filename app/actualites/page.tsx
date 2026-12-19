@@ -27,14 +27,14 @@ export default async function Actualites() {
           <h1 style={{ fontSize: "2rem" }}>Les nouvelles du Club Arabe</h1>
 
           {actualites.length === 0 ? (
-            <p style={{ color: "#6b6656", marginTop: 24 }}>
+            <p style={{ color: "#335A98", marginTop: 24 }}>
               Aucune actualité publiée pour le moment.
             </p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 32 }}>
               {actualites.map((a: any) => (
                 <article key={a.id} className="card">
-                  <p style={{ fontSize: "0.85rem", color: "var(--gold)", marginBottom: 4 }}>
+                  <p style={{ fontSize: "0.85rem", color: "var(--sky)", marginBottom: 4 }}>
                     {new Date(a.publie_le).toLocaleDateString("fr-FR", {
                       day: "numeric",
                       month: "long",
@@ -43,7 +43,7 @@ export default async function Actualites() {
                     {a.auteur ? ` · ${a.auteur}` : ""}
                   </p>
                   <h2 style={{ fontSize: "1.25rem" }}>{a.titre}</h2>
-                  <p style={{ color: "#4a463d" }}>{a.description}</p>
+                  <p style={{ color: "#335A98" }}>{a.description}</p>
                 </article>
               ))}
             </div>

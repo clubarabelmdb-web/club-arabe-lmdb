@@ -107,14 +107,14 @@ export default function AssistantMembre() {
     <main>
       <section className="section">
         <div className="container" style={{ maxWidth: 760 }}>
-          <Link href="/membre" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/membre" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour à mon espace
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace membre
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Assistant IA</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Pose une question sur ta carte, ton profil ou les cotisations enregistrées.
             L’assistant ne peut rien modifier.
           </p>
@@ -131,7 +131,7 @@ export default function AssistantMembre() {
           >
             {messages.length === 0 ? (
               <div className="card">
-                <p style={{ margin: 0, color: "#6b6656" }}>
+                <p style={{ margin: 0, color: "#335A98" }}>
                   Exemple : « Quel est mon numéro de membre ? » ou « Quelles cotisations sont
                   enregistrées ? »
                 </p>
@@ -145,8 +145,8 @@ export default function AssistantMembre() {
                     alignSelf: message.role === "user" ? "flex-end" : "stretch",
                     maxWidth: "90%",
                     whiteSpace: "pre-wrap",
-                    background: message.role === "user" ? "var(--emerald-deep)" : undefined,
-                    color: message.role === "user" ? "var(--parchment)" : undefined,
+                    background: message.role === "user" ? "var(--navy)" : undefined,
+                    color: message.role === "user" ? "var(--white)" : undefined,
                   }}
                 >
                   <strong>{message.role === "user" ? "Toi" : "Assistant"}</strong>
@@ -158,7 +158,7 @@ export default function AssistantMembre() {
           </div>
 
           {erreur && (
-            <p role="alert" style={{ color: "#8a2d2d" }}>
+            <p role="alert" style={{ color: "#007FFF" }}>
               {erreur}
             </p>
           )}
@@ -186,7 +186,7 @@ export default function AssistantMembre() {
               {envoi ? "Envoi..." : "Envoyer"}
             </button>
           </form>
-          <p style={{ color: "#6b6656", fontSize: "0.85rem", marginTop: 16 }}>
+          <p style={{ color: "#335A98", fontSize: "0.85rem", marginTop: 16 }}>
             Pour personnaliser ses réponses, ton nom, ton numéro de membre, ta classe, ton statut
             et les 20 derniers paiements enregistrés au maximum sont transmis à Google Gemini.
             Le site ne conserve pas les conversations. Ne partage pas de mot de passe ni de donnée

@@ -54,8 +54,8 @@ export default function CreerCompte() {
   if (succes) {
     return (
       <main className="container section" style={{ maxWidth: 480 }}>
-        <div className="card" style={{ borderColor: "var(--emerald)", background: "var(--emerald-soft)" }}>
-          <p style={{ color: "#2f4b43" }}>Compte créé avec succès ! Redirection...</p>
+        <div className="card" style={{ borderColor: "var(--electric)", background: "var(--blue-light)" }}>
+          <p style={{ color: "#335A98" }}>Compte créé avec succès ! Redirection...</p>
         </div>
       </main>
     );
@@ -67,7 +67,7 @@ export default function CreerCompte() {
         <div className="container">
           <p className="eyebrow-line">Espace membre</p>
           <h1 style={{ fontSize: "1.7rem" }}>Créer mon compte</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Utilise le même e-mail que lors de ton inscription.
           </p>
           <form onSubmit={handleSubmit}>
@@ -92,13 +92,13 @@ export default function CreerCompte() {
                 minLength={6}
               />
             </div>
-            {erreur && <p style={{ color: "#8a2d2d", marginBottom: 16 }}>{erreur}</p>}
+            {erreur && <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>}
             <button type="submit" className="btn btn-primary" disabled={enCours}>
               {enCours ? "Création..." : "Créer mon compte"}
             </button>
           </form>
-          <p style={{ marginTop: 16, fontSize: "0.9rem", color: "#6b6656" }}>
-            Déjà un compte ? <Link href="/membre" style={{ color: "var(--emerald)" }}>Se connecter</Link>
+          <p style={{ marginTop: 16, fontSize: "0.9rem", color: "#335A98" }}>
+            Déjà un compte ? <Link href="/membre" style={{ color: "var(--electric)" }}>Se connecter</Link>
           </p>
         </div>
       </section>

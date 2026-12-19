@@ -35,7 +35,7 @@ export default async function APropos() {
           <h1 style={{ fontSize: "2.2rem", maxWidth: "24ch" }}>
             Le Club Arabe du Lycée Maba Diakhou Ba
           </h1>
-          <p style={{ fontSize: "1.05rem", color: "#4a463d" }}>
+          <p style={{ fontSize: "1.05rem", color: "#335A98" }}>
             Notre mission est de faire vivre la langue et la culture arabes au
             sein du lycée, à travers l'apprentissage, le partage et des
             activités éducatives ouvertes à tous les élèves.
@@ -49,7 +49,7 @@ export default async function APropos() {
         <div className="container grid-2">
           <div>
             <h2 style={{ fontSize: "1.4rem" }}>Notre vision</h2>
-            <p style={{ color: "#4a463d" }}>
+            <p style={{ color: "#335A98" }}>
               Faire du Club Arabe un espace vivant où chaque élève peut
               découvrir la richesse de la langue et de la culture arabes, dans
               un cadre convivial et éducatif.
@@ -57,7 +57,7 @@ export default async function APropos() {
           </div>
           <div>
             <h2 style={{ fontSize: "1.4rem" }}>Nos objectifs</h2>
-            <p style={{ color: "#4a463d" }}>
+            <p style={{ color: "#335A98" }}>
               Encourager l'apprentissage de l'arabe, organiser des activités
               culturelles régulières, et créer des liens entre les élèves
               autour d'un intérêt commun.
@@ -84,8 +84,8 @@ export default async function APropos() {
               <span
                 key={a}
                 style={{
-                  border: "1.5px solid var(--emerald)",
-                  color: "var(--emerald-deep)",
+                  border: "1.5px solid var(--electric)",
+                  color: "var(--navy)",
                   padding: "8px 16px",
                   borderRadius: 3,
                   fontSize: "0.95rem",
@@ -107,8 +107,8 @@ export default async function APropos() {
           <div className="grid-4" style={{ marginTop: 24 }}>
             {bureau.map((b: any) => (
               <div key={b.id} className="card" style={{ textAlign: "center" }}>
-                <p style={{ fontWeight: 600, color: "var(--emerald-deep)" }}>{b.poste}</p>
-                <p style={{ color: "#6b6656" }}>{b.nom}</p>
+                <p style={{ fontWeight: 600, color: "var(--navy)" }}>{b.poste}</p>
+                <p style={{ color: "#335A98" }}>{b.nom}</p>
               </div>
             ))}
           </div>

@@ -153,7 +153,7 @@ export default function GaleriAdmin() {
     <main>
       <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container">
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
@@ -196,7 +196,7 @@ export default function GaleriAdmin() {
       <section className="section">
         <div className="container">
           {albums.length === 0 ? (
-            <p style={{ color: "#6b6656" }}>Aucun album pour le moment. Crée le premier ci-dessus.</p>
+            <p style={{ color: "#335A98" }}>Aucun album pour le moment. Crée le premier ci-dessus.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {albums.map((album) => (
@@ -205,9 +205,9 @@ export default function GaleriAdmin() {
                     <div>
                       <h2 style={{ fontSize: "1.1rem", margin: 0 }}>{album.titre}</h2>
                       {album.description && (
-                        <p style={{ color: "#6b6656", margin: "4px 0 0" }}>{album.description}</p>
+                        <p style={{ color: "#335A98", margin: "4px 0 0" }}>{album.description}</p>
                       )}
-                      <p style={{ color: "#6b6656", margin: "4px 0 0", fontSize: "0.9rem" }}>
+                      <p style={{ color: "#335A98", margin: "4px 0 0", fontSize: "0.9rem" }}>
                         {album.photos.length} photo{album.photos.length > 1 ? "s" : ""}
                       </p>
                     </div>
@@ -231,7 +231,7 @@ export default function GaleriAdmin() {
 
                   {albumOuvert === album.id && (
                     <div style={{ marginTop: 20, borderTop: "1px solid var(--line)", paddingTop: 20 }}>
-                      <label className="btn btn-gold" style={{ cursor: "pointer" }}>
+                      <label className="btn btn-sky" style={{ cursor: "pointer" }}>
                         {uploadEnCours === album.id ? "Envoi..." : "+ Ajouter des images"}
                         <input
                           type="file"
@@ -248,7 +248,7 @@ export default function GaleriAdmin() {
                       </label>
 
                       {album.photos.length === 0 ? (
-                        <p style={{ color: "#6b6656", marginTop: 16 }}>Aucune photo dans cet album.</p>
+                        <p style={{ color: "#335A98", marginTop: 16 }}>Aucune photo dans cet album.</p>
                       ) : (
                         <div className="grid-4" style={{ marginTop: 16 }}>
                           {album.photos.map((photo) => (
@@ -267,7 +267,7 @@ export default function GaleriAdmin() {
                                   position: "absolute",
                                   top: 6,
                                   right: 6,
-                                  background: "rgba(20,20,20,0.75)",
+                                  background: "rgba(0,49,133,0.75)",
                                   color: "#fff",
                                   border: "none",
                                   borderRadius: 3,

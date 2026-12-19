@@ -157,7 +157,7 @@ export default function Paiements() {
         <style>
           body {
             font-family: Georgia, serif;
-            color: #1f2933;
+            color: #003185;
             max-width: 640px;
             margin: 40px auto;
             padding: 0 24px;
@@ -166,21 +166,21 @@ export default function Paiements() {
             display: flex;
             align-items: center;
             gap: 16px;
-            border-bottom: 3px solid #0f5132;
+            border-bottom: 3px solid #003185;
             padding-bottom: 20px;
             margin-bottom: 24px;
           }
           .entete img { width: 64px; height: 64px; border-radius: 50%; }
-          .entete h1 { font-size: 1.3rem; color: #0f5132; margin: 0; }
-          .entete p { margin: 2px 0 0; color: #6b6656; font-size: 0.9rem; }
-          h2 { color: #0f5132; font-size: 1.6rem; margin-bottom: 4px; }
-          .numero { color: #6b6656; margin-bottom: 24px; }
+          .entete h1 { font-size: 1.3rem; color: #003185; margin: 0; }
+          .entete p { margin: 2px 0 0; color: #335A98; font-size: 0.9rem; }
+          h2 { color: #003185; font-size: 1.6rem; margin-bottom: 4px; }
+          .numero { color: #335A98; margin-bottom: 24px; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
-          td { padding: 10px 0; border-bottom: 1px solid #dce3d7; }
-          td:first-child { color: #6b6656; }
+          td { padding: 10px 0; border-bottom: 1px solid #C3E6F9; }
+          td:first-child { color: #335A98; }
           td:last-child { text-align: right; font-weight: 600; }
-          .montant { font-size: 1.5rem; color: #0f5132; font-weight: 700; text-align: right; }
-          .pied { margin-top: 48px; font-size: 0.85rem; color: #6b6656; text-align: center; }
+          .montant { font-size: 1.5rem; color: #003185; font-weight: 700; text-align: right; }
+          .pied { margin-top: 48px; font-size: 0.85rem; color: #335A98; text-align: center; }
           @media print {
             body { margin: 0; }
           }
@@ -234,7 +234,7 @@ export default function Paiements() {
     <main>
       <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container">
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
@@ -243,8 +243,8 @@ export default function Paiements() {
           <h1 style={{ fontSize: "1.9rem" }}>Cotisations et paiements</h1>
 
           <div className="card" style={{ marginTop: 16, display: "inline-block" }}>
-            <p style={{ color: "#6b6656", margin: 0 }}>Total collecté</p>
-            <p style={{ fontSize: "1.8rem", color: "var(--emerald-deep)", fontWeight: 700, margin: 0 }}>
+            <p style={{ color: "#335A98", margin: 0 }}>Total collecté</p>
+            <p style={{ fontSize: "1.8rem", color: "var(--navy)", fontWeight: 700, margin: 0 }}>
               {total.toLocaleString("fr-FR")} FCFA
             </p>
           </div>
@@ -364,7 +364,7 @@ export default function Paiements() {
         <div className="container">
           <h2 style={{ fontSize: "1.2rem" }}>Historique des paiements</h2>
           {paiements.length === 0 ? (
-            <p style={{ color: "#6b6656" }}>Aucun paiement enregistré pour le moment.</p>
+            <p style={{ color: "#335A98" }}>Aucun paiement enregistré pour le moment.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {paiements.map((p) => (
@@ -373,22 +373,22 @@ export default function Paiements() {
                     <p style={{ fontWeight: 600, margin: 0 }}>
                       {p.membres ? `${p.membres.prenom} ${p.membres.nom}` : p.nom_donateur ?? "—"}
                       {!p.membres && (
-                        <span style={{ color: "var(--gold)", fontWeight: 600, fontSize: "0.8rem", marginLeft: 8 }}>
+                        <span style={{ color: "var(--sky)", fontWeight: 600, fontSize: "0.8rem", marginLeft: 8 }}>
                           non-membre
                         </span>
                       )}
                     </p>
-                    <p style={{ color: "#6b6656", margin: 0 }}>
+                    <p style={{ color: "#335A98", margin: 0 }}>
                       {new Date(p.paye_le).toLocaleDateString("fr-FR")} · {typeLabel[p.type_paiement]} ·{" "}
                       {methodesLabel[p.methode]} · {p.annee_scolaire}
                       {p.note ? ` · ${p.note}` : ""}
                     </p>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <p style={{ fontWeight: 700, color: "var(--emerald-deep)", margin: 0 }}>
+                    <p style={{ fontWeight: 700, color: "var(--navy)", margin: 0 }}>
                       {Number(p.montant).toLocaleString("fr-FR")} FCFA
                     </p>
-                    <button className="btn btn-gold" onClick={() => genererRecu(p)}>
+                    <button className="btn btn-sky" onClick={() => genererRecu(p)}>
                       🧾 Reçu
                     </button>
                     <button className="btn btn-outline" onClick={() => supprimerPaiement(p.id)}>

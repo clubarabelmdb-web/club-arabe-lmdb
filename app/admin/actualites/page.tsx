@@ -116,7 +116,7 @@ export default function ActualitesAdmin() {
     <main>
       <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container">
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
@@ -175,7 +175,7 @@ export default function ActualitesAdmin() {
         <div className="container">
           <h2 style={{ fontSize: "1.2rem" }}>Actualités publiées</h2>
           {actualites.length === 0 ? (
-            <p style={{ color: "#6b6656" }}>Aucune actualité pour le moment.</p>
+            <p style={{ color: "#335A98" }}>Aucune actualité pour le moment.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {actualites.map((a) => (
@@ -191,11 +191,11 @@ export default function ActualitesAdmin() {
                     )}
                     <div>
                       <p style={{ fontWeight: 600, margin: 0 }}>{a.titre}</p>
-                      <p style={{ color: "#6b6656", margin: 0 }}>
+                      <p style={{ color: "#335A98", margin: 0 }}>
                         {new Date(a.publie_le).toLocaleDateString("fr-FR")}
                         {a.auteur ? ` · ${a.auteur}` : ""}
                       </p>
-                      <p style={{ color: "#4a463d", margin: "4px 0 0" }}>
+                      <p style={{ color: "#335A98", margin: "4px 0 0" }}>
                         {a.description.slice(0, 100)}
                         {a.description.length > 100 ? "…" : ""}
                       </p>

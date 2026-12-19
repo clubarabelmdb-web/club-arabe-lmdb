@@ -67,7 +67,7 @@ export default function GaleriePage() {
       <section className="section">
         <div className="container">
           {albums.length === 0 ? (
-            <p style={{ color: "#6b6656" }}>Aucun album pour le moment.</p>
+            <p style={{ color: "#335A98" }}>Aucun album pour le moment.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {albums.map((album) => (
@@ -76,9 +76,9 @@ export default function GaleriePage() {
                     <div>
                       <h3 style={{ fontSize: "1.1rem", margin: 0 }}>{album.titre}</h3>
                       {album.description && (
-                        <p style={{ color: "#6b6656", margin: "4px 0 0" }}>{album.description}</p>
+                        <p style={{ color: "#335A98", margin: "4px 0 0" }}>{album.description}</p>
                       )}
-                      <p style={{ color: "#6b6656", margin: "4px 0 0", fontSize: "0.9rem" }}>
+                      <p style={{ color: "#335A98", margin: "4px 0 0", fontSize: "0.9rem" }}>
                         {album.photos.length} photo{album.photos.length > 1 ? "s" : ""}
                       </p>
                     </div>
@@ -98,7 +98,7 @@ export default function GaleriePage() {
                   {albumOuvert === album.id && (
                     <div style={{ marginTop: 20, borderTop: "1px solid var(--line)", paddingTop: 20 }}>
                       {album.photos.length === 0 ? (
-                        <p style={{ color: "#6b6656" }}>Aucune photo dans cet album.</p>
+                        <p style={{ color: "#335A98" }}>Aucune photo dans cet album.</p>
                       ) : (
                         <div className="grid-4" style={{ marginTop: 16 }}>
                           {album.photos.map((photo) => (

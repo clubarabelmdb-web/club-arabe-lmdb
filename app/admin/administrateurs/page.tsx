@@ -153,12 +153,12 @@ export default function GestionAdministrateurs() {
     <main>
       <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container">
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>Espace administrateur</p>
           <h1 style={{ fontSize: "1.9rem" }}>Gérer les administrateurs</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Crée son accès directement ici : aucun e-mail ne sera envoyé. Si
             l’adresse a déjà un compte, le mot de passe sera remplacé par celui-ci.
           </p>
@@ -215,8 +215,8 @@ export default function GestionAdministrateurs() {
               required
             />
           </div>
-          {erreur && <p role="alert" style={{ color: "#8a2d2d" }}>{erreur}</p>}
-          {message && <p role="status" style={{ color: "var(--emerald-deep)" }}>{message}</p>}
+          {erreur && <p role="alert" style={{ color: "#007FFF" }}>{erreur}</p>}
+          {message && <p role="status" style={{ color: "var(--navy)" }}>{message}</p>}
           <button type="submit" className="btn btn-primary" disabled={envoi}>
             {envoi ? "Ajout en cours..." : "Ajouter"}
           </button>
@@ -224,7 +224,7 @@ export default function GestionAdministrateurs() {
 
         <h2 style={{ marginTop: 32 }}>Administrateurs actuels</h2>
         {administrateurs.length === 0 ? (
-          <p style={{ color: "#6b6656" }}>Aucun administrateur trouvé.</p>
+          <p style={{ color: "#335A98" }}>Aucun administrateur trouvé.</p>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {administrateurs.map((admin) => (
@@ -235,8 +235,8 @@ export default function GestionAdministrateurs() {
               >
                 <div>
                   <p style={{ fontWeight: 600, margin: 0 }}>{admin.nom}</p>
-                  <p style={{ color: "#6b6656", margin: "4px 0 0" }}>{admin.email}</p>
-                  <p style={{ color: "#6b6656", margin: "4px 0 0" }}>
+                  <p style={{ color: "#335A98", margin: "4px 0 0" }}>{admin.email}</p>
+                  <p style={{ color: "#335A98", margin: "4px 0 0" }}>
                     {admin.role === "super_admin" ? "Super-administrateur" : "Administrateur"}
                   </p>
                 </div>

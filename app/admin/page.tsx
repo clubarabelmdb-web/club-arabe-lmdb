@@ -59,7 +59,7 @@ export default function AdminLogin() {
               <label htmlFor="password">Mot de passe</label>
               <input id="password" name="password" type="password" required />
             </div>
-            {erreur && <p style={{ color: "#8a2d2d", marginBottom: 16 }}>{erreur}</p>}
+            {erreur && <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>}
             <button type="submit" className="btn btn-primary" disabled={chargement}>
               {chargement ? "Connexion..." : "Se connecter"}
             </button>

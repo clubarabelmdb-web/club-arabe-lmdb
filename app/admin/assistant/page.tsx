@@ -105,14 +105,14 @@ export default function AssistantAdmin() {
     <main>
       <section className="section">
         <div className="container" style={{ maxWidth: 760 }}>
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace administrateur
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Assistant IA</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Pose une question sur le tableau de bord ou demande où trouver une fonction.
             L’assistant ne consulte ni ne modifie les dossiers.
           </p>
@@ -129,7 +129,7 @@ export default function AssistantAdmin() {
           >
             {messages.length === 0 ? (
               <div className="card">
-                <p style={{ margin: 0, color: "#6b6656" }}>
+                <p style={{ margin: 0, color: "#335A98" }}>
                   Exemple : « Comment vérifier une carte de membre ? »
                 </p>
               </div>
@@ -142,8 +142,8 @@ export default function AssistantAdmin() {
                     alignSelf: message.role === "user" ? "flex-end" : "stretch",
                     maxWidth: "90%",
                     whiteSpace: "pre-wrap",
-                    background: message.role === "user" ? "var(--emerald-deep)" : undefined,
-                    color: message.role === "user" ? "var(--parchment)" : undefined,
+                    background: message.role === "user" ? "var(--navy)" : undefined,
+                    color: message.role === "user" ? "var(--white)" : undefined,
                   }}
                 >
                   <strong>{message.role === "user" ? "Toi" : "Assistant"}</strong>
@@ -155,7 +155,7 @@ export default function AssistantAdmin() {
           </div>
 
           {erreur && (
-            <p role="alert" style={{ color: "#8a2d2d" }}>
+            <p role="alert" style={{ color: "#007FFF" }}>
               {erreur}
             </p>
           )}
@@ -183,7 +183,7 @@ export default function AssistantAdmin() {
               {envoi ? "Envoi..." : "Envoyer"}
             </button>
           </form>
-          <p style={{ color: "#6b6656", fontSize: "0.85rem", marginTop: 16 }}>
+          <p style={{ color: "#335A98", fontSize: "0.85rem", marginTop: 16 }}>
             Évite d’inclure des mots de passe, des clés ou des informations personnelles dans tes questions.
             Les conversations ne sont pas enregistrées par le site.
           </p>

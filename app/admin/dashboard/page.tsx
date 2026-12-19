@@ -232,14 +232,14 @@ export default function Dashboard() {
 
           <div className="grid-4" style={{ marginTop: 24 }}>
             <div className="card">
-              <p style={{ fontSize: "2rem", color: "var(--emerald-deep)", margin: 0 }}>
+              <p style={{ fontSize: "2rem", color: "var(--navy)", margin: 0 }}>
                 {membres.length}
               </p>
-              <p style={{ color: "#6b6656", margin: 0 }}>Membres</p>
+              <p style={{ color: "#335A98", margin: 0 }}>Membres</p>
             </div>
             <div className="card">
-              <p style={{ fontSize: "2rem", color: "var(--gold)", margin: 0 }}>{enAttente.length}</p>
-              <p style={{ color: "#6b6656", margin: 0 }}>Demandes en attente</p>
+              <p style={{ fontSize: "2rem", color: "var(--sky)", margin: 0 }}>{enAttente.length}</p>
+              <p style={{ color: "#335A98", margin: 0 }}>Demandes en attente</p>
             </div>
           </div>
         </div>
@@ -255,8 +255,8 @@ export default function Dashboard() {
               style={{
                 borderRadius: 0,
                 background: "transparent",
-                borderBottom: onglet === o ? "3px solid var(--emerald)" : "3px solid transparent",
-                color: onglet === o ? "var(--emerald-deep)" : "#6b6656",
+                borderBottom: onglet === o ? "3px solid var(--electric)" : "3px solid transparent",
+                color: onglet === o ? "var(--navy)" : "#335A98",
                 padding: "10px 4px",
                 marginRight: 24,
               }}
@@ -271,7 +271,7 @@ export default function Dashboard() {
         <div className="container">
           {onglet === "demandes" ? (
             enAttente.length === 0 ? (
-              <p style={{ color: "#6b6656" }}>Aucune demande en attente.</p>
+              <p style={{ color: "#335A98" }}>Aucune demande en attente.</p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {enAttente.map((i) => (
@@ -290,12 +290,12 @@ export default function Dashboard() {
                             width: 52,
                             height: 52,
                             borderRadius: "50%",
-                            background: "var(--emerald-soft)",
+                            background: "var(--blue-light)",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
                             fontWeight: 700,
-                            color: "var(--emerald-deep)",
+                            color: "var(--navy)",
                             flexShrink: 0,
                           }}
                         >
@@ -307,7 +307,7 @@ export default function Dashboard() {
                         <p style={{ fontWeight: 600, margin: 0 }}>
                           {i.prenom} {i.nom}
                         </p>
-                        <p style={{ color: "#6b6656", margin: 0 }}>
+                        <p style={{ color: "#335A98", margin: 0 }}>
                           {i.classe} · {i.annee_scolaire} · {i.telephone} · {i.email}
                         </p>
                       </div>
@@ -333,7 +333,7 @@ export default function Dashboard() {
               </div>
             )
           ) : membres.length === 0 ? (
-            <p style={{ color: "#6b6656" }}>Aucun membre pour le moment.</p>
+            <p style={{ color: "#335A98" }}>Aucun membre pour le moment.</p>
           ) : (
             <>
               <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 16 }}>
@@ -358,12 +358,12 @@ export default function Dashboard() {
                           width: 52,
                           height: 52,
                           borderRadius: "50%",
-                          background: "var(--emerald-soft)",
+                          background: "var(--blue-light)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
                           fontWeight: 700,
-                          color: "var(--emerald-deep)",
+                          color: "var(--navy)",
                           flexShrink: 0,
                         }}
                       >
@@ -375,20 +375,20 @@ export default function Dashboard() {
                       <p style={{ fontWeight: 600, margin: 0 }}>
                         {m.prenom} {m.nom}
                       </p>
-                      <p style={{ color: "#6b6656", margin: 0 }}>
+                      <p style={{ color: "#335A98", margin: 0 }}>
                         {m.classe} · {m.annee_scolaire}
                       </p>
-                      <p style={{ color: "#6b6656", margin: 0 }}>
+                      <p style={{ color: "#335A98", margin: 0 }}>
                         📞 {m.telephone} · ✉️ {m.email}
                       </p>
                     </div>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <p style={{ fontFamily: "monospace", color: "var(--emerald)", fontWeight: 600, margin: 0 }}>
+                    <p style={{ fontFamily: "monospace", color: "var(--electric)", fontWeight: 600, margin: 0 }}>
                       {m.numero_membre}
                     </p>
                     <button
-                      className="btn btn-gold"
+                      className="btn btn-sky"
                       onClick={() => copierMessage(m)}
                     >
                       {copie === m.id ? "✅ Copié !" : "📋 Copier le message"}

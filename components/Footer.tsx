@@ -1,33 +1,35 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer
-      style={{
-        background: "var(--emerald-deep)",
-        color: "var(--parchment)",
-        marginTop: 80,
-      }}
-    >
-      <div className="container" style={{ padding: "48px 24px 32px", display: "grid", gap: 32, gridTemplateColumns: "1.3fr 1fr 1fr" }}>
+    <footer className="site-footer">
+      <div className="container site-footer-inner">
         <div>
-          <h3 style={{ color: "var(--parchment)", fontSize: "1.15rem" }}>Club Arabe · LMDB</h3>
-          <p style={{ color: "var(--gold-soft)", maxWidth: "40ch" }}>
+          <h2>Club Arabe · LMDB</h2>
+          <p>
             Un espace dédié à la langue arabe, à la culture, à l'apprentissage et
             au partage — Lycée Maba Diakhou Ba.
           </p>
         </div>
         <div>
-          <p style={{ fontWeight: 600, marginBottom: 8 }}>Liens</p>
-          <p><a href="/a-propos">À propos</a></p>
-          <p><a href="/actualites">Actualités</a></p>
-          <p><a href="/inscription">Rejoindre le club</a></p>
+          <p className="footer-heading">Explorer</p>
+          <nav className="footer-links" aria-label="Liens utiles">
+            <Link href="/a-propos">À propos</Link>
+            <Link href="/actualites">Actualités</Link>
+            <Link href="/activites">Activités</Link>
+            <Link href="/inscription">Rejoindre le club</Link>
+          </nav>
         </div>
         <div>
-          <p style={{ fontWeight: 600, marginBottom: 8 }}>Contact</p>
-          <p><a href="/contact">Formulaire de contact</a></p>
+          <p className="footer-heading">Restons en contact</p>
+          <nav className="footer-links" aria-label="Contact">
+            <Link href="/contact">Formulaire de contact</Link>
+            <Link href="/cotisation">Cotisation</Link>
+            <Link href="/membre">Espace membre</Link>
+          </nav>
         </div>
       </div>
-      <div className="divider" style={{ opacity: 0.25 }} />
-      <p style={{ textAlign: "center", padding: "16px 0", fontSize: "0.85rem", color: "var(--gold-soft)" }}>
+      <p className="footer-bottom">
         © {new Date().getFullYear()} Club Arabe — Lycée Maba Diakhou Ba
       </p>
     </footer>

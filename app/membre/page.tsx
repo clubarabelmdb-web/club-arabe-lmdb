@@ -176,18 +176,18 @@ export default function EspaceMembre() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Reçu ${echapperHtml(numeroRecu)} - Club Arabe LMDB</title>
         <style>
-          body { font-family: Georgia, serif; color: #1f2933; max-width: 640px; margin: 40px auto; padding: 0 24px; }
-          header { border-bottom: 3px solid #0f5132; padding-bottom: 18px; margin-bottom: 24px; }
-          header h1 { color: #0f5132; font-size: 1.3rem; margin: 0; }
-          header p { color: #6b6656; margin: 4px 0 0; }
-          h2 { color: #0f5132; font-size: 1.6rem; margin-bottom: 4px; }
-          .numero { color: #6b6656; margin-bottom: 24px; }
+          body { font-family: Georgia, serif; color: #003185; max-width: 640px; margin: 40px auto; padding: 0 24px; }
+          header { border-bottom: 3px solid #003185; padding-bottom: 18px; margin-bottom: 24px; }
+          header h1 { color: #003185; font-size: 1.3rem; margin: 0; }
+          header p { color: #335A98; margin: 4px 0 0; }
+          h2 { color: #003185; font-size: 1.6rem; margin-bottom: 4px; }
+          .numero { color: #335A98; margin-bottom: 24px; }
           table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
-          td { padding: 10px 0; border-bottom: 1px solid #dce3d7; }
-          td:first-child { color: #6b6656; }
+          td { padding: 10px 0; border-bottom: 1px solid #C3E6F9; }
+          td:first-child { color: #335A98; }
           td:last-child { text-align: right; font-weight: 600; }
-          .montant { color: #0f5132; font-size: 1.5rem; font-weight: 700; text-align: right; }
-          .pied { color: #6b6656; font-size: .85rem; margin-top: 48px; text-align: center; }
+          .montant { color: #003185; font-size: 1.5rem; font-weight: 700; text-align: right; }
+          .pied { color: #335A98; font-size: .85rem; margin-top: 48px; text-align: center; }
           @media print { body { margin: 0 auto; } .actions { display: none; } }
         </style>
       </head>
@@ -297,19 +297,19 @@ export default function EspaceMembre() {
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Le navigateur ne permet pas de créer l’image de la carte.");
 
-      context.fillStyle = "#073d2d";
+      context.fillStyle = "#003185";
       context.fillRect(0, 0, canvas.width, canvas.height);
-      context.strokeStyle = "#d8b66a";
+      context.strokeStyle = "#00BFFD";
       context.lineWidth = 8;
       context.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
-      context.fillStyle = "#e6c779";
+      context.fillStyle = "#00BFFD";
       context.font = "bold 34px Georgia, serif";
       context.fillText("CLUB ARABE — LMDB", 64, 92);
-      context.fillStyle = "#f6f0dc";
+      context.fillStyle = "#C3E6F9";
       context.font = "24px Georgia, serif";
       context.fillText("Lycée Maba Diakhou Ba", 64, 132);
-      context.strokeStyle = "rgba(230, 199, 121, 0.65)";
+      context.strokeStyle = "rgba(0, 191, 253, 0.65)";
       context.lineWidth = 2;
       context.beginPath();
       context.moveTo(64, 158);
@@ -326,9 +326,9 @@ export default function EspaceMembre() {
       if (photoImage) {
         context.drawImage(photoImage, photoX, photoY, photoSize, photoSize);
       } else {
-        context.fillStyle = "#d9e6d6";
+        context.fillStyle = "#C3E6F9";
         context.fillRect(photoX, photoY, photoSize, photoSize);
-        context.fillStyle = "#0b5138";
+        context.fillStyle = "#007FFF";
         context.font = "bold 58px Arial, sans-serif";
         context.textAlign = "center";
         context.textBaseline = "middle";
@@ -349,28 +349,28 @@ export default function EspaceMembre() {
       context.fillRect(qrX - 14, qrY - 14, qrSize + 28, qrSize + 28);
       context.drawImage(qrImage, qrX, qrY, qrSize, qrSize);
 
-      context.fillStyle = "#ffe082";
-      context.strokeStyle = "#073d2d";
+      context.fillStyle = "#C3E6F9";
+      context.strokeStyle = "#003185";
       context.lineWidth = 1.5;
       context.font = "bold 39px Arial, sans-serif";
       context.strokeText(`${membre.prenom} ${membre.nom}`, 300, 270, 410);
       context.fillText(`${membre.prenom} ${membre.nom}`, 300, 270, 410);
-      context.fillStyle = "#e6c779";
+      context.fillStyle = "#00BFFD";
       context.font = "28px Arial, sans-serif";
       context.fillText(membre.classe, 300, 322, 410);
-      context.fillStyle = "#f6f0dc";
+      context.fillStyle = "#C3E6F9";
       context.fillRect(286, 350, 430, 58);
-      context.strokeStyle = "#e6c779";
+      context.strokeStyle = "#00BFFD";
       context.lineWidth = 2;
       context.strokeRect(286, 350, 430, 58);
-      context.fillStyle = "#073d2d";
+      context.fillStyle = "#003185";
       context.font = "bold 28px monospace";
       context.fillText(membre.numero_membre, 300, 388, 402);
-      context.fillStyle = "#d9e6d6";
+      context.fillStyle = "#C3E6F9";
       context.font = "22px Arial, sans-serif";
       context.fillText(`Année scolaire : ${membre.annee_scolaire}`, 300, 446, 410);
       context.fillText(`Statut : ${membre.statut === "actif" ? "Actif" : "Inactif"}`, 300, 486, 410);
-      context.fillStyle = "#e6c779";
+      context.fillStyle = "#00BFFD";
       context.font = "18px Arial, sans-serif";
       context.textAlign = "center";
       context.fillText("Présente ce QR code pour vérifier ta carte", 850, 506);
@@ -426,14 +426,14 @@ export default function EspaceMembre() {
                 <label htmlFor="password">Mot de passe</label>
                 <input id="password" name="password" type="password" required />
               </div>
-              {erreur && <p style={{ color: "#8a2d2d", marginBottom: 16 }}>{erreur}</p>}
+              {erreur && <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>}
               <button type="submit" className="btn btn-primary">
                 Se connecter
               </button>
             </form>
-            <p style={{ marginTop: 16, fontSize: "0.9rem", color: "#6b6656" }}>
+            <p style={{ marginTop: 16, fontSize: "0.9rem", color: "#335A98" }}>
               Pas encore de compte ?{" "}
-              <Link href="/membre/creer-compte" style={{ color: "var(--emerald)" }}>
+              <Link href="/membre/creer-compte" style={{ color: "var(--electric)" }}>
                 Créer mon compte
               </Link>
             </p>
@@ -446,7 +446,7 @@ export default function EspaceMembre() {
   if (!membre) {
     return (
       <main className="container section">
-        <p style={{ color: "#6b6656" }}>Aucune fiche membre associée. Contacte le bureau.</p>
+        <p style={{ color: "#335A98" }}>Aucune fiche membre associée. Contacte le bureau.</p>
         <button className="btn btn-outline" onClick={deconnexion}>
           Se déconnecter
         </button>
@@ -470,12 +470,12 @@ export default function EspaceMembre() {
             style={{
               marginTop: 24,
               maxWidth: 420,
-              background: "var(--emerald-deep)",
-              color: "var(--parchment)",
-              borderColor: "var(--emerald-deep)",
+              background: "var(--navy)",
+              color: "var(--white)",
+              borderColor: "var(--navy)",
             }}
           >
-            <p style={{ color: "var(--gold-soft)", fontWeight: 700, marginBottom: 20 }}>
+            <p style={{ color: "var(--blue-light)", fontWeight: 700, marginBottom: 20 }}>
               CLUB ARABE — LMDB
             </p>
             <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
@@ -494,15 +494,15 @@ export default function EspaceMembre() {
                 <p
                   style={{
                     margin: 0,
-                    color: "#ffe082",
+                    color: "#C3E6F9",
                     fontSize: "1.15rem",
                     fontWeight: 800,
-                    textShadow: "0 1px 2px rgba(0, 0, 0, 0.45)",
+                    textShadow: "0 1px 2px rgba(0, 49, 133, 0.3)",
                   }}
                 >
                   {membre.prenom} {membre.nom}
                 </p>
-                <p style={{ margin: 0, color: "var(--gold-soft)" }}>{membre.classe}</p>
+                <p style={{ margin: 0, color: "var(--blue-light)" }}>{membre.classe}</p>
                 <p
                   style={{
                     display: "inline-block",
@@ -510,10 +510,10 @@ export default function EspaceMembre() {
                     overflowWrap: "anywhere",
                     margin: "8px 0 0",
                     padding: "4px 8px",
-                    border: "1px solid var(--gold-soft)",
+                    border: "1px solid var(--blue-light)",
                     borderRadius: 3,
-                    background: "#f6f0dc",
-                    color: "#073d2d",
+                    background: "#C3E6F9",
+                    color: "#003185",
                     fontFamily: "monospace",
                     fontSize: "0.95rem",
                     fontWeight: 800,
@@ -534,7 +534,7 @@ export default function EspaceMembre() {
               <p
                 role="status"
                 style={{
-                  color: statutCarte.startsWith("La carte") ? "var(--emerald)" : "#8a2d2d",
+                  color: statutCarte.startsWith("La carte") ? "var(--electric)" : "#007FFF",
                   marginTop: 8,
                 }}
               >
@@ -552,15 +552,15 @@ export default function EspaceMembre() {
           <div style={{ marginTop: 32 }}>
             <h2 style={{ fontSize: "1.2rem" }}>Mes cotisations et paiements</h2>
             {chargementPaiements ? (
-              <p role="status" style={{ color: "#6b6656" }}>
+              <p role="status" style={{ color: "#335A98" }}>
                 Chargement de ton historique...
               </p>
             ) : erreurPaiements ? (
-              <p role="alert" style={{ color: "#8a2d2d" }}>
+              <p role="alert" style={{ color: "#007FFF" }}>
                 {erreurPaiements}
               </p>
             ) : paiements.length === 0 ? (
-              <p style={{ color: "#6b6656" }}>
+              <p style={{ color: "#335A98" }}>
                 Aucun paiement n’est encore enregistré pour ton compte.
               </p>
             ) : (
@@ -579,10 +579,10 @@ export default function EspaceMembre() {
                         <strong>{typePaiementLabel[paiement.type_paiement] ?? paiement.type_paiement}</strong>
                         <strong>{formaterMontant.format(Number(paiement.montant))} FCFA</strong>
                       </div>
-                      <p style={{ color: "#6b6656", margin: "6px 0 0" }}>
+                      <p style={{ color: "#335A98", margin: "6px 0 0" }}>
                         Année scolaire : {paiement.annee_scolaire}
                       </p>
-                      <p style={{ color: "#6b6656", margin: "4px 0 0" }}>
+                      <p style={{ color: "#335A98", margin: "4px 0 0" }}>
                         {methodePaiementLabel[paiement.methode] ?? paiement.methode}
                         {" · "}
                         {new Date(paiement.paye_le).toLocaleDateString("fr-FR", {
@@ -603,7 +603,7 @@ export default function EspaceMembre() {
                   ))}
                 </div>
                 {paiements.length === 100 && (
-                  <p style={{ color: "#6b6656", fontSize: "0.85rem", marginTop: 12 }}>
+                  <p style={{ color: "#335A98", fontSize: "0.85rem", marginTop: 12 }}>
                     Les 100 paiements les plus récents sont affichés.
                   </p>
                 )}
@@ -613,12 +613,12 @@ export default function EspaceMembre() {
 
           <div style={{ marginTop: 20 }}>
             {notifStatut === "actif" ? (
-              <p style={{ color: "var(--emerald)", fontWeight: 600 }}>
+              <p style={{ color: "var(--electric)", fontWeight: 600 }}>
                 🔔 Notifications activées
               </p>
             ) : (
               <button
-                className="btn btn-gold"
+                className="btn btn-sky"
                 onClick={activerNotifications}
                 disabled={notifStatut === "en_cours"}
               >
@@ -626,7 +626,7 @@ export default function EspaceMembre() {
               </button>
             )}
             {notifStatut === "erreur" && (
-              <p style={{ color: "#8a2d2d", marginTop: 8 }}>
+              <p style={{ color: "#007FFF", marginTop: 8 }}>
                 Impossible d'activer les notifications sur cet appareil/navigateur.
               </p>
             )}
@@ -635,14 +635,14 @@ export default function EspaceMembre() {
           <div style={{ marginTop: 32 }}>
             <h2 style={{ fontSize: "1.2rem" }}>Notifications</h2>
             {notifications.length === 0 ? (
-              <p style={{ color: "#6b6656" }}>Aucune notification pour le moment.</p>
+              <p style={{ color: "#335A98" }}>Aucune notification pour le moment.</p>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {notifications.map((n) => (
                   <div key={n.id} className="card">
                     <p style={{ fontWeight: 600, margin: 0 }}>{n.titre}</p>
-                    <p style={{ color: "#4a463d", margin: "4px 0 0" }}>{n.message}</p>
-                    <p style={{ color: "#6b6656", fontSize: "0.8rem", margin: "8px 0 0" }}>
+                    <p style={{ color: "#335A98", margin: "4px 0 0" }}>{n.message}</p>
+                    <p style={{ color: "#335A98", fontSize: "0.8rem", margin: "8px 0 0" }}>
                       {new Date(n.cree_le).toLocaleDateString("fr-FR", {
                         day: "numeric",
                         month: "long",

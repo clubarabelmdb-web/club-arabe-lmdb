@@ -94,16 +94,16 @@ export default function InfosPaiementAdmin() {
     <main>
       <section className="section">
         <div className="container" style={{ maxWidth: 560 }}>
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace administrateur
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Infos de paiement (Wave / Orange Money)</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Ces informations s'affichent publiquement sur la page{" "}
-            <Link href="/cotisation" style={{ color: "var(--emerald)" }}>
+            <Link href="/cotisation" style={{ color: "var(--electric)" }}>
               /cotisation
             </Link>{" "}
             pour que les membres sachent où envoyer leur cotisation.
@@ -174,7 +174,7 @@ export default function InfosPaiementAdmin() {
               >
                 🗑️ Vider les champs
               </button>
-              {enregistre && <span style={{ color: "var(--emerald)" }}>✅ Enregistré</span>}
+              {enregistre && <span style={{ color: "var(--electric)" }}>✅ Enregistré</span>}
             </div>
           </form>
         </div>

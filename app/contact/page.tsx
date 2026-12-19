@@ -10,10 +10,10 @@ export default function Contact() {
           <div>
             <p className="eyebrow-line">Contact</p>
             <h1 style={{ fontSize: "2rem" }}>Une question ? Écris-nous</h1>
-            <p style={{ color: "#4a463d" }}>
+            <p style={{ color: "#335A98" }}>
               Club Arabe — Lycée Maba Diakhou Ba
             </p>
-            <p style={{ color: "#4a463d" }}>
+            <p style={{ color: "#335A98" }}>
               Tu peux aussi nous contacter directement au bureau du club ou via
               nos réseaux sociaux.
             </p>
@@ -22,7 +22,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
-              style={{ background: "#25D366", marginTop: 8 }}
+              style={{ background: "#007FFF", marginTop: 8 }}
             >
               💬 Nous écrire sur WhatsApp
             </a>

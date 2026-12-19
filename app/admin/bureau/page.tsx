@@ -72,14 +72,14 @@ export default function BureauAdmin() {
     <main>
       <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container">
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace administrateur
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Le bureau du club</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Renseigne le nom de chaque responsable. Ces informations apparaissent
             sur la page "À propos" du site — aucun compte de connexion n'est créé
             pour eux.
@@ -99,7 +99,7 @@ export default function BureauAdmin() {
                 style={{ flex: 1, minWidth: 200 }}
               />
               {enregistrement === p.id && (
-                <span style={{ color: "#6b6656", fontSize: "0.85rem" }}>Enregistrement...</span>
+                <span style={{ color: "#335A98", fontSize: "0.85rem" }}>Enregistrement...</span>
               )}
             </div>
           ))}

@@ -24,8 +24,8 @@ export default function ContactForm() {
 
   if (statut === "envoye") {
     return (
-      <div className="card" style={{ borderColor: "var(--emerald)", background: "var(--emerald-soft)" }}>
-        <p style={{ color: "#2f4b43" }}>
+      <div className="card" style={{ borderColor: "var(--electric)", background: "var(--blue-light)" }}>
+        <p style={{ color: "#335A98" }}>
           Merci, ton message a bien été envoyé au Club Arabe. Nous te répondrons
           rapidement.
         </p>
@@ -54,7 +54,7 @@ export default function ContactForm() {
         <textarea id="contenu" name="contenu" rows={5} required />
       </div>
       {statut === "erreur" && (
-        <p style={{ color: "#8a2d2d", marginBottom: 16 }}>
+        <p style={{ color: "#007FFF", marginBottom: 16 }}>
           Une erreur est survenue. Réessaie.
         </p>
       )}

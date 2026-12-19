@@ -26,14 +26,14 @@ export default async function Accueil() {
       {/* HERO */}
       <section
         style={{
-          background: "var(--emerald-deep)",
-          color: "var(--parchment)",
+          background: "linear-gradient(115deg, #FFFFFF 0%, #FFFFFF 65%, #C3E6F9 100%)",
+          color: "var(--navy)",
           position: "relative",
           overflow: "hidden",
         }}
       >
         <GeometricPattern
-          color="#c9a227"
+          color="#00BFFD"
           opacity={0.18}
           className="hero-pattern"
         />
@@ -45,24 +45,24 @@ export default async function Accueil() {
           }}
         >
           <div>
-            <p className="eyebrow-line" style={{ color: "var(--gold-soft)" }}>
+            <p className="eyebrow-line" style={{ color: "var(--electric)" }}>
               Lycée Maba Diakhou Ba
             </p>
             <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 3.4rem)", maxWidth: "16ch" }}>
               Le Club Arabe : langue, culture et savoir partagés
             </h1>
-            <p style={{ color: "var(--gold-soft)", fontSize: "1.1rem", maxWidth: "48ch" }}>
+            <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", maxWidth: "48ch" }}>
               Un espace dédié à la langue arabe, à la culture, à l'apprentissage,
               au partage et aux activités éducatives et culturelles.
             </p>
             <div style={{ display: "flex", gap: 16, marginTop: 24, flexWrap: "wrap" }}>
-              <Link href="/inscription" className="btn btn-gold">
+              <Link href="/inscription" className="btn btn-sky">
                 S'inscrire au club
               </Link>
               <Link
                 href="/a-propos"
                 className="btn"
-                style={{ border: "1.5px solid var(--parchment)", color: "var(--parchment)" }}
+                style={{ border: "1.5px solid var(--navy)", color: "var(--navy)" }}
               >
                 Découvrir le club
               </Link>
@@ -97,8 +97,8 @@ export default async function Accueil() {
               },
             ].map((item) => (
               <div key={item.titre} className="card">
-                <h3 style={{ fontSize: "1.15rem", color: "var(--emerald-deep)" }}>{item.titre}</h3>
-                <p style={{ color: "#4a463d" }}>{item.texte}</p>
+                <h3 style={{ fontSize: "1.15rem", color: "var(--navy)" }}>{item.titre}</h3>
+                <p style={{ color: "#335A98" }}>{item.texte}</p>
               </div>
             ))}
           </div>
@@ -115,13 +115,13 @@ export default async function Accueil() {
               <p className="eyebrow-line">Dernières nouvelles</p>
               <h2 style={{ fontSize: "1.9rem" }}>Actualités du club</h2>
             </div>
-            <Link href="/actualites" style={{ color: "var(--emerald)", fontWeight: 600, textDecoration: "none" }}>
+            <Link href="/actualites" style={{ color: "var(--electric)", fontWeight: 600, textDecoration: "none" }}>
               Voir tout
             </Link>
           </div>
 
           {actualites.length === 0 ? (
-            <p style={{ color: "#6b6656", marginTop: 24 }}>
+            <p style={{ color: "#335A98", marginTop: 24 }}>
               Aucune actualité publiée pour le moment. Revenez bientôt !
             </p>
           ) : (
@@ -129,7 +129,7 @@ export default async function Accueil() {
               {actualites.map((a: any, i: number) => (
                 <div key={i} className="card">
                   <h3 style={{ fontSize: "1.1rem" }}>{a.titre}</h3>
-                  <p style={{ color: "#4a463d" }}>{a.description?.slice(0, 110)}…</p>
+                  <p style={{ color: "#335A98" }}>{a.description?.slice(0, 110)}…</p>
                 </div>
               ))}
             </div>
@@ -140,11 +140,11 @@ export default async function Accueil() {
       {/* CTA FINAL */}
       <section
         className="section"
-        style={{ background: "var(--emerald-soft)", textAlign: "center" }}
+        style={{ background: "var(--blue-light)", textAlign: "center" }}
       >
         <div className="container">
           <h2 style={{ fontSize: "1.8rem" }}>Envie de rejoindre le Club Arabe ?</h2>
-          <p style={{ margin: "0 auto 24px", color: "#3d4d47" }}>
+          <p style={{ margin: "0 auto 24px", color: "#335A98" }}>
             L'inscription ne prend que quelques minutes. Ta demande sera examinée
             par l'administration du club avant validation.
           </p>

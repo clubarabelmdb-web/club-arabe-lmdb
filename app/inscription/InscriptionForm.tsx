@@ -52,9 +52,9 @@ export default function InscriptionForm() {
 
   if (statut === "envoye") {
     return (
-      <div className="card" style={{ borderColor: "var(--emerald)", background: "var(--emerald-soft)" }}>
-        <h2 style={{ color: "var(--emerald-deep)", fontSize: "1.3rem" }}>Demande envoyée !</h2>
-        <p style={{ color: "#2f4b43" }}>
+      <div className="card" style={{ borderColor: "var(--electric)", background: "var(--blue-light)" }}>
+        <h2 style={{ color: "var(--navy)", fontSize: "1.3rem" }}>Demande envoyée !</h2>
+        <p style={{ color: "#335A98" }}>
           Ta demande d'inscription est en attente de validation. L'administration
           du club va vérifier tes informations et te contactera si nécessaire.
         </p>
@@ -112,7 +112,7 @@ export default function InscriptionForm() {
       </div>
 
       {statut === "erreur" && (
-        <p style={{ color: "#8a2d2d", marginBottom: 16 }}>{erreur}</p>
+        <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>
       )}
 
       <button type="submit" className="btn btn-primary" disabled={statut === "envoi"}>

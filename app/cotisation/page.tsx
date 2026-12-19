@@ -30,13 +30,13 @@ export default async function Cotisation() {
           <h1 style={{ fontSize: "2rem" }}>Comment payer ma cotisation ?</h1>
 
           {infos?.montant_cotisation && (
-            <p style={{ fontSize: "1.15rem", color: "#4a463d" }}>
+            <p style={{ fontSize: "1.15rem", color: "#335A98" }}>
               Montant : <strong>{infos.montant_cotisation}</strong>
             </p>
           )}
 
           {rienDeRenseigne ? (
-            <p style={{ color: "#6b6656", marginTop: 16 }}>
+            <p style={{ color: "#335A98", marginTop: 16 }}>
               Les informations de paiement seront bientôt disponibles ici.
               Contacte le bureau du club en attendant.
             </p>
@@ -44,7 +44,7 @@ export default async function Cotisation() {
             <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 24 }}>
               {infos?.wave_numero && (
                 <div className="card">
-                  <p style={{ fontWeight: 600, color: "var(--emerald-deep)", margin: 0 }}>
+                  <p style={{ fontWeight: 600, color: "var(--navy)", margin: 0 }}>
                     💙 Wave
                   </p>
                   <p
@@ -52,7 +52,7 @@ export default async function Cotisation() {
                       fontFamily: "monospace",
                       fontSize: "1.4rem",
                       margin: "8px 0 0",
-                      color: "var(--emerald)",
+                      color: "var(--electric)",
                     }}
                   >
                     {infos.wave_numero}
@@ -61,7 +61,7 @@ export default async function Cotisation() {
               )}
               {infos?.orange_money_numero && (
                 <div className="card">
-                  <p style={{ fontWeight: 600, color: "var(--emerald-deep)", margin: 0 }}>
+                  <p style={{ fontWeight: 600, color: "var(--navy)", margin: 0 }}>
                     🧡 Orange Money
                   </p>
                   <p
@@ -69,7 +69,7 @@ export default async function Cotisation() {
                       fontFamily: "monospace",
                       fontSize: "1.4rem",
                       margin: "8px 0 0",
-                      color: "var(--emerald)",
+                      color: "var(--electric)",
                     }}
                   >
                     {infos.orange_money_numero}
@@ -80,14 +80,14 @@ export default async function Cotisation() {
           )}
 
           {infos?.nom_tresorier && (
-            <p style={{ color: "#6b6656", marginTop: 20 }}>
+            <p style={{ color: "#335A98", marginTop: 20 }}>
               Trésorier : {infos.nom_tresorier}
             </p>
           )}
 
           {infos?.instructions && (
-            <div className="card" style={{ marginTop: 20, background: "var(--emerald-soft)" }}>
-              <p style={{ margin: 0, color: "#2f4b43" }}>{infos.instructions}</p>
+            <div className="card" style={{ marginTop: 20, background: "var(--blue-light)" }}>
+              <p style={{ margin: 0, color: "#335A98" }}>{infos.instructions}</p>
             </div>
           )}
         </div>

@@ -193,14 +193,14 @@ export default function NotificationsAdmin() {
     <main>
       <section className="section">
         <div className="container" style={{ maxWidth: 560 }}>
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace administrateur
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Envoyer une notification</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             {nombreAbonnes} membre{nombreAbonnes === 1 ? "" : "s"} abonné
             {nombreAbonnes === 1 ? "" : "s"} aux notifications.
           </p>
@@ -255,7 +255,7 @@ export default function NotificationsAdmin() {
                   ))}
                 </select>
                 {classes.length === 0 && (
-                  <p style={{ color: "#6b6656", fontSize: "0.85rem" }}>
+                  <p style={{ color: "#335A98", fontSize: "0.85rem" }}>
                     Aucune classe n’est disponible.
                   </p>
                 )}
@@ -274,8 +274,8 @@ export default function NotificationsAdmin() {
                 style={{
                   marginTop: 12,
                   color: resultat.startsWith("Erreur") || resultat.includes("expiré")
-                    ? "#8a2d2d"
-                    : "var(--emerald)",
+                    ? "#007FFF"
+                    : "var(--electric)",
                 }}
               >
                 {resultat}
@@ -285,7 +285,7 @@ export default function NotificationsAdmin() {
 
           <h2 style={{ fontSize: "1.2rem", marginTop: 40 }}>Historique des envois</h2>
           {historique.length === 0 ? (
-            <p style={{ color: "#6b6656" }}>Aucune notification envoyée pour le moment.</p>
+            <p style={{ color: "#335A98" }}>Aucune notification envoyée pour le moment.</p>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               {historique.map((n) => (
@@ -296,8 +296,8 @@ export default function NotificationsAdmin() {
                 >
                   <div>
                     <p style={{ fontWeight: 600, margin: 0 }}>{n.titre}</p>
-                    <p style={{ color: "#4a463d", margin: "4px 0 0" }}>{n.message}</p>
-                    <p style={{ color: "#6b6656", fontSize: "0.8rem", margin: "8px 0 0" }}>
+                    <p style={{ color: "#335A98", margin: "4px 0 0" }}>{n.message}</p>
+                    <p style={{ color: "#335A98", fontSize: "0.8rem", margin: "8px 0 0" }}>
                       {new Date(n.cree_le).toLocaleDateString("fr-FR", {
                         day: "numeric",
                         month: "long",

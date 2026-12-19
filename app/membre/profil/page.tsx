@@ -109,7 +109,7 @@ export default function ProfilMembre() {
     <main>
       <section className="section" style={{ maxWidth: 480, margin: "0 auto" }}>
         <div className="container">
-          <Link href="/membre" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/membre" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour à mon espace
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
@@ -132,12 +132,12 @@ export default function ProfilMembre() {
                     width: 72,
                     height: 72,
                     borderRadius: "50%",
-                    background: "var(--emerald-soft)",
+                    background: "var(--blue-light)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     fontWeight: 700,
-                    color: "var(--emerald-deep)",
+                    color: "var(--navy)",
                     fontSize: "1.3rem",
                   }}
                 >
@@ -183,13 +183,13 @@ export default function ProfilMembre() {
               </div>
             </div>
 
-            {erreur && <p style={{ color: "#8a2d2d", marginBottom: 16 }}>{erreur}</p>}
+            {erreur && <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>}
 
             <button type="submit" className="btn btn-primary" disabled={enregistrement}>
               {enregistrement ? "Enregistrement..." : "Enregistrer les modifications"}
             </button>
             {succes && (
-              <span style={{ marginLeft: 12, color: "var(--emerald)" }}>✅ Enregistré</span>
+              <span style={{ marginLeft: 12, color: "var(--electric)" }}>✅ Enregistré</span>
             )}
           </form>
         </div>

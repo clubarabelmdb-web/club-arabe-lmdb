@@ -140,14 +140,14 @@ export default function VerificationCarte() {
     <main>
       <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container" style={{ maxWidth: 560 }}>
-          <Link href="/admin/dashboard" style={{ color: "var(--emerald)", fontSize: "0.95rem" }}>
+          <Link href="/admin/dashboard" style={{ color: "var(--electric)", fontSize: "0.95rem" }}>
             ← Retour au tableau de bord
           </Link>
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace administrateur
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Vérifier une carte de membre</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Scanne le QR code de la carte ou saisis son numéro pour vérifier le statut du membre.
           </p>
 
@@ -173,12 +173,12 @@ export default function VerificationCarte() {
           )}
 
           {erreurScanner && (
-            <p role="alert" style={{ color: "#8a2d2d" }}>
+            <p role="alert" style={{ color: "#007FFF" }}>
               {erreurScanner}
             </p>
           )}
 
-          <p style={{ color: "#6b6656", marginBottom: 8 }}>Ou vérifie avec le numéro de membre :</p>
+          <p style={{ color: "#335A98", marginBottom: 8 }}>Ou vérifie avec le numéro de membre :</p>
           <form onSubmit={verifierCarte} style={{ display: "flex", gap: 12, marginTop: 8 }}>
             <input
               value={numero}
@@ -200,17 +200,17 @@ export default function VerificationCarte() {
           </form>
 
           {erreurRecherche && (
-            <p role="alert" style={{ color: "#8a2d2d", marginTop: 16 }}>
+            <p role="alert" style={{ color: "#007FFF", marginTop: 16 }}>
               {erreurRecherche}
             </p>
           )}
 
           {resultat === "introuvable" && (
-            <div className="card" style={{ marginTop: 24, borderColor: "#8a2d2d" }}>
-              <p style={{ color: "#8a2d2d", fontWeight: 600, margin: 0 }}>
+            <div className="card" style={{ marginTop: 24, borderColor: "#007FFF" }}>
+              <p style={{ color: "#007FFF", fontWeight: 600, margin: 0 }}>
                 ❌ Carte introuvable
               </p>
-              <p style={{ color: "#6b6656", margin: "4px 0 0" }}>
+              <p style={{ color: "#335A98", margin: "4px 0 0" }}>
                 Aucun membre ne correspond à ce numéro. Vérifie l'orthographe ou
                 la mise en forme (ex : CA-LMDB-0001).
               </p>
@@ -222,14 +222,14 @@ export default function VerificationCarte() {
               className="card"
               style={{
                 marginTop: 24,
-                background: resultat.statut === "actif" ? "var(--emerald-deep)" : "#6b1f1f",
-                color: "var(--parchment)",
-                borderColor: resultat.statut === "actif" ? "var(--emerald-deep)" : "#6b1f1f",
+                background: resultat.statut === "actif" ? "var(--navy)" : "#0000FF",
+                color: "var(--white)",
+                borderColor: resultat.statut === "actif" ? "var(--navy)" : "#0000FF",
               }}
             >
               <p
                 style={{
-                  color: resultat.statut === "actif" ? "#8fd6b0" : "#e8a3a3",
+                  color: resultat.statut === "actif" ? "#C3E6F9" : "#007FFF",
                   fontWeight: 700,
                   margin: "0 0 12px",
                 }}
@@ -253,9 +253,9 @@ export default function VerificationCarte() {
                   <p style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700 }}>
                     {resultat.prenom} {resultat.nom}
                   </p>
-                  <p style={{ margin: 0, color: "var(--gold-soft)" }}>{resultat.classe}</p>
+                  <p style={{ margin: 0, color: "var(--blue-light)" }}>{resultat.classe}</p>
                   <p style={{ margin: "8px 0 0", fontFamily: "monospace" }}>{resultat.numero_membre}</p>
-                  <p style={{ margin: "8px 0 0", fontSize: "0.85rem", color: "var(--gold-soft)" }}>
+                  <p style={{ margin: "8px 0 0", fontSize: "0.85rem", color: "var(--blue-light)" }}>
                     Année {resultat.annee_scolaire}
                   </p>
                 </div>

@@ -68,7 +68,7 @@ export default function DefinirMotDePasse() {
       <main className="container section" style={{ maxWidth: 480 }}>
         <p className="eyebrow-line">Espace membre</p>
         <h1 style={{ fontSize: "1.7rem" }}>Lien invalide ou expiré</h1>
-        <p style={{ color: "#6b6656" }}>
+        <p style={{ color: "#335A98" }}>
           Ce lien n'est plus valide. Demande à l'administration du club de te
           renvoyer une invitation, ou connecte-toi si tu as déjà défini ton mot
           de passe.
@@ -80,8 +80,8 @@ export default function DefinirMotDePasse() {
   if (succes) {
     return (
       <main className="container section" style={{ maxWidth: 480 }}>
-        <div className="card" style={{ borderColor: "var(--emerald)", background: "var(--emerald-soft)" }}>
-          <p style={{ color: "#2f4b43" }}>
+        <div className="card" style={{ borderColor: "var(--electric)", background: "var(--blue-light)" }}>
+          <p style={{ color: "#335A98" }}>
             Mot de passe défini avec succès ! Redirection vers ton espace
             {destinationAdmin ? " administrateur..." : " membre..."}
           </p>
@@ -98,7 +98,7 @@ export default function DefinirMotDePasse() {
             {destinationAdmin ? "Espace administrateur" : "Espace membre"}
           </p>
           <h1 style={{ fontSize: "1.7rem" }}>Choisis ton mot de passe</h1>
-          <p style={{ color: "#6b6656" }}>
+          <p style={{ color: "#335A98" }}>
             Bienvenue au Club Arabe ! Choisis un mot de passe pour accéder à ton
             espace {destinationAdmin ? "administrateur" : "membre"}.
           </p>
@@ -125,7 +125,7 @@ export default function DefinirMotDePasse() {
                 minLength={6}
               />
             </div>
-            {erreur && <p style={{ color: "#8a2d2d", marginBottom: 16 }}>{erreur}</p>}
+            {erreur && <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>}
             <button type="submit" className="btn btn-primary" disabled={enCours}>
               {enCours ? "Enregistrement..." : "Valider mon mot de passe"}
             </button>

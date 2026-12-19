@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabaseClient";
 
 const links = [
@@ -17,6 +18,7 @@ const links = [
 
 export default function Navbar() {
   const supabase = createClient();
+  const pathname = usePathname();
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [membre, setMembre] = useState<{ prenom: string; photo_url: string | null } | null>(
     null
@@ -59,8 +61,8 @@ export default function Navbar() {
               width: 36,
               height: 36,
               borderRadius: "50%",
-              background: "var(--emerald)",
-              color: "#fff",
+              background: "var(--electric)",
+              color: "#FFFFFF",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -76,60 +78,30 @@ export default function Navbar() {
   }
 
   return (
-    <header
-      style={{
-        borderBottom: "1px solid var(--line)",
-        background: "var(--parchment)",
-        position: "sticky",
-        top: 0,
-        zIndex: 20,
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          height: 76,
-        }}
-      >
+    <header className="navbar">
+      <div className="container navbar-inner">
         <Link
           href="/"
           onClick={() => setMenuOuvert(false)}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            fontFamily: "var(--font-display)",
-            fontSize: "1.25rem",
-            fontWeight: 700,
-            color: "var(--emerald-deep)",
-            textDecoration: "none",
-          }}
+          className="navbar-brand"
         >
           <Image
             src="/images/logo.png"
             alt="Logo du Club Arabe"
-            width={44}
-            height={44}
-            style={{ borderRadius: "50%" }}
+            width={48}
+            height={48}
             priority
           />
-          Club Arabe <span style={{ color: "var(--gold)" }}>· LMDB</span>
+          <span>Club Arabe <span>· LMDB</span></span>
         </Link>
 
-        {/* Menu desktop */}
-        <nav className="navbar-desktop-links" style={{ display: "flex", gap: 28, alignItems: "center" }}>
+        <nav className="navbar-desktop-links" aria-label="Navigation principale">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              style={{
-                textDecoration: "none",
-                color: "var(--ink)",
-                fontSize: "0.98rem",
-              }}
+              className={`navbar-link${pathname === l.href ? " navbar-link-active" : ""}`}
+              aria-current={pathname === l.href ? "page" : undefined}
             >
               {l.label}
             </Link>
@@ -150,45 +122,26 @@ export default function Navbar() {
         <button
           className="navbar-toggle"
           onClick={() => setMenuOuvert(!menuOuvert)}
-          aria-label="Ouvrir le menu"
-          style={{
-            background: "none",
-            border: "none",
-            fontSize: "1.6rem",
-            cursor: "pointer",
-            color: "var(--emerald-deep)",
-            padding: 4,
-          }}
+          aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={menuOuvert}
+          aria-controls="navigation-mobile"
         >
-          {menuOuvert ? "✕" : "☰"}
+          {menuOuvert ? "×" : "☰"}
         </button>
       </div>
 
-      {/* Menu mobile déroulant */}
       {menuOuvert && (
         <nav
+          id="navigation-mobile"
           className="navbar-mobile-menu"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 4,
-            padding: "12px 24px 24px",
-            borderTop: "1px solid var(--line)",
-            background: "var(--parchment)",
-          }}
+          aria-label="Navigation mobile"
         >
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setMenuOuvert(false)}
-              style={{
-                textDecoration: "none",
-                color: "var(--ink)",
-                fontSize: "1.05rem",
-                padding: "12px 0",
-                borderBottom: "1px solid var(--line)",
-              }}
+              aria-current={pathname === l.href ? "page" : undefined}
             >
               {l.label}
             </Link>
@@ -197,7 +150,7 @@ export default function Navbar() {
             href="/inscription"
             onClick={() => setMenuOuvert(false)}
             className="btn btn-primary"
-            style={{ marginTop: 16, textAlign: "center" }}
+            style={{ marginTop: 16 }}
           >
             S'inscrire
           </Link>
@@ -210,7 +163,7 @@ export default function Navbar() {
               href="/membre"
               onClick={() => setMenuOuvert(false)}
               className="btn btn-outline"
-              style={{ marginTop: 8, textAlign: "center" }}
+              style={{ marginTop: 8 }}
             >
               Se connecter
             </Link>
