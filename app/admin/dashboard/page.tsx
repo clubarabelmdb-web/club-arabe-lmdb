@@ -42,7 +42,7 @@ export default function Dashboard() {
   const [onglet, setOnglet] = useState<"demandes" | "membres">("demandes");
   const [enCours, setEnCours] = useState<string | null>(null);
   const [copie, setCopie] = useState<string | null>(null);
-  const [motsDePasse, setMotsDePasse] = useState<Record<string, string>>({});
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     verifierAccesEtCharger();
@@ -85,54 +85,84 @@ export default function Dashboard() {
     setMembres((mem as Membre[]) ?? []);
   }
 
+  async function appelerApiAdmin(url: string, corps: Record<string, string>) {
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) throw new Error("Ta session a expiré. Reconnecte-toi.");
+
+    const reponse = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${sessionData.session.access_token}`,
+      },
+      body: JSON.stringify(corps),
+    });
+    const resultat: unknown = await reponse.json();
+    if (!resultat || typeof resultat !== "object") {
+      throw new Error("Réponse invalide du serveur.");
+    }
+    const donnees = resultat as { error?: unknown; membre?: unknown };
+    if (!reponse.ok) {
+      throw new Error(
+        typeof donnees.error === "string" ? donnees.error : "La demande a échoué."
+      );
+    }
+    return donnees;
+  }
+
   async function valider(id: string) {
     setEnCours(id);
-    const { data: nouveauMembre, error } = await supabase.rpc("valider_inscription", {
-      inscription_id_param: id,
-    });
-    if (error) {
-      alert("Erreur : " + error.message);
-      setEnCours(null);
-      return;
-    }
-
     try {
-      const reponse = await fetch("/api/creer-compte-membre", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ membreId: nouveauMembre.id }),
+      const resultat = await appelerApiAdmin("/api/admin/inscriptions", {
+        inscriptionId: id,
+        action: "valider",
       });
-      const data = await reponse.json();
-      if (reponse.ok && data.motDePasse) {
-        setMotsDePasse((prev) => ({ ...prev, [nouveauMembre.id]: data.motDePasse }));
-      } else if (!data.dejaExistant) {
-        alert(
-          "Le membre a été validé, mais la création du compte a échoué : " +
-            (data.error || "erreur inconnue")
-        );
+      if (!resultat.membre || typeof resultat.membre !== "object" || !("id" in resultat.membre)) {
+        throw new Error("La validation n’a retourné aucune fiche membre.");
       }
-    } catch {
-      alert("Le membre a été validé, mais la création du compte a échoué.");
+      const membreId = (resultat.membre as { id: unknown }).id;
+      if (typeof membreId !== "string") {
+        throw new Error("La fiche membre retournée est invalide.");
+      }
+      await appelerApiAdmin("/api/creer-compte-membre", { membreId });
+      setNotice("Demande validée. Un lien sécurisé pour choisir son mot de passe a été envoyé par e-mail.");
+    } catch (error) {
+      setNotice(
+        `${error instanceof Error ? error.message : "Erreur inattendue."} Si la demande est déjà validée, renvoie le lien depuis l’onglet Membres.`
+      );
     }
-
     await chargerDonnees();
     setEnCours(null);
   }
 
   async function refuser(id: string) {
     setEnCours(id);
-    const { error } = await supabase.rpc("refuser_inscription", { inscription_id_param: id });
-    if (error) alert("Erreur : " + error.message);
+    try {
+      await appelerApiAdmin("/api/admin/inscriptions", {
+        inscriptionId: id,
+        action: "refuser",
+      });
+      setNotice("Demande refusée.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Impossible de refuser cette demande.");
+    }
     await chargerDonnees();
     setEnCours(null);
   }
 
+  async function envoyerLienActivation(m: Membre) {
+    setEnCours(m.id);
+    try {
+      await appelerApiAdmin("/api/creer-compte-membre", { membreId: m.id });
+      setNotice(`Le lien d’activation a été envoyé à ${m.email}.`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Impossible d’envoyer le lien d’activation.");
+    }
+    setEnCours(null);
+  }
+
   async function copierMessage(m: Membre) {
-    const motDePasse = motsDePasse[m.id];
-    const ligneConnexion = motDePasse
-      ? `\n\nTon compte est déjà créé ! Connecte-toi sur club-arabe-lmdb.vercel.app/membre avec :\nE-mail : ${m.email}\nMot de passe : ${motDePasse}\n(pense à le changer si tu veux, une fois connecté)`
-      : "";
-    const message = `Salam alaykoum ${m.prenom},\n\nTon inscription au Club Arabe LMDB est officiellement validée ! 🎉\nNuméro de membre : ${m.numero_membre}${ligneConnexion}\n\nRejoins notre groupe WhatsApp du club pour ne rien manquer : https://chat.whatsapp.com/DSuk1LcsinpA2dQe6Pu0aJ?s=sw&p=a&mlu=4&ilr=4\n\nAu plaisir de te voir bientôt !`;
+    const message = `Salam alaykoum ${m.prenom},\n\nTon inscription au Club Arabe LMDB est officiellement validée ! 🎉\nNuméro de membre : ${m.numero_membre}\n\nUn e-mail contenant un lien sécurisé pour activer ton espace et choisir ton mot de passe a été envoyé à ton adresse. Vérifie aussi tes courriers indésirables.\n\nRejoins notre groupe WhatsApp du club pour ne rien manquer : https://chat.whatsapp.com/DSuk1LcsinpA2dQe6Pu0aJ?s=sw&p=a&mlu=4&ilr=4\n\nAu plaisir de te voir bientôt !`;
     await navigator.clipboard.writeText(message);
     setCopie(m.id);
     setTimeout(() => setCopie(null), 2000);
@@ -246,6 +276,11 @@ export default function Dashboard() {
       </section>
 
       <section className="container">
+        {notice && (
+          <p role="status" style={{ color: "var(--navy)", marginTop: 16 }}>
+            {notice}
+          </p>
+        )}
         <div style={{ display: "flex", gap: 8, borderBottom: "1px solid var(--line)" }}>
           {(["demandes", "membres"] as const).map((o) => (
             <button
@@ -392,6 +427,13 @@ export default function Dashboard() {
                       onClick={() => copierMessage(m)}
                     >
                       {copie === m.id ? "✅ Copié !" : "📋 Copier le message"}
+                    </button>
+                    <button
+                      className="btn btn-outline"
+                      disabled={enCours === m.id}
+                      onClick={() => envoyerLienActivation(m)}
+                    >
+                      {enCours === m.id ? "Envoi..." : "✉️ Renvoyer le lien"}
                     </button>
                     <button
                       className="btn btn-outline"

@@ -70,6 +70,36 @@ Ajoute `SUPABASE_SERVICE_ROLE_KEY` dans les variables d'environnement de
 déploiement : cette clé est utilisée uniquement par le serveur pour créer les
 comptes et ne doit jamais être exposée dans le navigateur.
 
+### E-mails d’inscription et d’activation
+
+Les demandes reçues depuis `/inscription` déclenchent un accusé de réception.
+Après validation dans le tableau de bord, le site envoie un lien sécurisé à
+usage unique permettant au membre de choisir lui-même son mot de passe.
+
+1. Active la validation en deux étapes sur le compte Google
+   `clubarabelmdb@gmail.com`, puis crée un **mot de passe d’application**
+   (sécurité du compte Google > mots de passe des applications). N’utilise pas
+   le mot de passe habituel du compte Google.
+2. Dans **Vercel > Settings > Environment Variables**, ajoute
+   `GMAIL_SMTP_USER=clubarabelmdb@gmail.com`,
+   `GMAIL_APP_PASSWORD` avec le mot de passe d’application, et
+   `NEXT_PUBLIC_SITE_URL=https://club-arabe-lmdb.vercel.app`. Ajoute-les aux
+   environnements Production, Preview et Development selon tes besoins, puis
+   redéploie.
+3. Dans Supabase, ouvre **Authentication > URL Configuration** et autorise
+   `https://club-arabe-lmdb.vercel.app/membre/definir-mot-de-passe` dans
+   **Redirect URLs**.
+4. Pour une base déjà installée, exécute
+   `supabase/email_activation_security.sql` dans le **SQL Editor**. Cela retire
+   l’insertion anonyme et les appels publics aux fonctions de validation; les
+   demandes et décisions passent par les routes serveur protégées.
+
+Ne partage jamais le mot de passe d’application dans le code ou le chat.
+Si l’envoi de l’accusé de réception échoue, la demande reste enregistrée et le
+formulaire l’indique; les détails techniques sont disponibles dans les journaux
+Vercel. Depuis l’onglet Membres, un administrateur peut renvoyer le lien
+d’activation.
+
 Les assistants IA utilisent l'API Gemini. Pour les activer, crée
 une clé API dans Google AI Studio puis ajoute-la dans les variables
 d'environnement Vercel sous `GEMINI_API_KEY` (sans préfixe `NEXT_PUBLIC_`).
@@ -126,7 +156,7 @@ site est fermé.
 
 - ✅ Page d'accueil, À propos, Actualités, Galerie, Contact
 - ✅ Formulaire d'inscription en ligne (avec photo facultative)
-- ✅ Flux de validation : demande → en attente → admin accepte/refuse
+- ✅ Flux de validation sécurisé : demande → en attente → admin accepte/refuse → e-mail d'activation
 - ✅ Génération automatique du numéro de membre (`CA-LMDB-0001`, ...)
 - ✅ Création automatique de la carte de membre + notification
 - ✅ Tableau de bord admin (statistiques, demandes, liste des membres)

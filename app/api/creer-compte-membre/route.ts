@@ -1,65 +1,63 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabaseAdmin";
-
-function genererMotDePasse(): string {
-  const caracteres = "ABCDEFGHJKMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-  let mdp = "";
-  for (let i = 0; i < 8; i++) {
-    mdp += caracteres[Math.floor(Math.random() * caracteres.length)];
-  }
-  return mdp;
-}
+import { envoyerInvitationMembre } from "@/lib/memberActivation";
+import { verifierAdministrateur } from "@/lib/serverAdmin";
 
 export async function POST(request: NextRequest) {
+  const contexte = await verifierAdministrateur(request);
+  if ("response" in contexte) return contexte.response;
+
+  let body: unknown;
   try {
-    const { membreId } = await request.json();
-    if (!membreId) {
-      return NextResponse.json({ error: "membreId manquant" }, { status: 400 });
-    }
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "La requête est invalide." }, { status: 400 });
+  }
+  const membreId =
+    body && typeof body === "object" ? (body as Record<string, unknown>).membreId : null;
+  if (
+    typeof membreId !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      membreId
+    )
+  ) {
+    return NextResponse.json({ error: "L’identifiant du membre est invalide." }, { status: 400 });
+  }
 
-    const supabaseAdmin = createAdminClient();
+  const { data: membre, error: membreError } = await contexte.supabaseAdmin
+    .from("membres")
+    .select("id, email, prenom, numero_membre, statut, user_id")
+    .eq("id", membreId)
+    .maybeSingle();
+  if (membreError) {
+    console.error("Impossible de charger la fiche membre :", membreError);
+    return NextResponse.json(
+      { error: "Impossible de charger cette fiche membre." },
+      { status: 500 }
+    );
+  }
+  if (!membre) {
+    return NextResponse.json({ error: "Membre introuvable." }, { status: 404 });
+  }
 
-    const { data: membre, error: membreError } = await supabaseAdmin
-      .from("membres")
-      .select("id, email, user_id")
-      .eq("id", membreId)
-      .single();
-
-    if (membreError || !membre) {
-      return NextResponse.json({ error: "Membre introuvable" }, { status: 404 });
-    }
-
-    if (membre.user_id) {
-      return NextResponse.json({ dejaExistant: true });
-    }
-
-    const motDePasse = genererMotDePasse();
-
-    const { data: nouvelUtilisateur, error: creationError } =
-      await supabaseAdmin.auth.admin.createUser({
-        email: membre.email,
-        password: motDePasse,
-        email_confirm: true,
-      });
-
-    if (creationError || !nouvelUtilisateur.user) {
-      return NextResponse.json(
-        { error: creationError?.message || "Échec de la création du compte" },
-        { status: 500 }
-      );
-    }
-
-    const { error: updateError } = await supabaseAdmin
-      .from("membres")
-      .update({ user_id: nouvelUtilisateur.user.id })
-      .eq("id", membre.id);
-
-    if (updateError) {
-      return NextResponse.json({ error: updateError.message }, { status: 500 });
-    }
-
-    return NextResponse.json({ motDePasse });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Erreur inconnue" }, { status: 500 });
+  try {
+    await envoyerInvitationMembre(contexte.supabaseAdmin, membre);
+    return NextResponse.json(
+      { emailEnvoye: true },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (error) {
+    console.error("Impossible d’envoyer le lien d’activation au membre.", {
+      membreId,
+      message: error instanceof Error ? error.message : "ERREUR_INCONNUE",
+    });
+    return NextResponse.json(
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Impossible d’envoyer le lien d’activation. Réessaie plus tard.",
+      },
+      { status: 502, headers: { "Cache-Control": "no-store" } }
+    );
   }
 }

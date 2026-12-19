@@ -73,6 +73,7 @@ create or replace function valider_inscription(inscription_id_param uuid)
 returns membres
 language plpgsql
 security definer
+set search_path = public
 as $$
 declare
   insc inscriptions;
@@ -106,11 +107,23 @@ create or replace function refuser_inscription(inscription_id_param uuid)
 returns void
 language plpgsql
 security definer
+set search_path = public
 as $$
 begin
-  update inscriptions set statut = 'refuse', traite_le = now() where id = inscription_id_param;
+  update inscriptions
+    set statut = 'refuse', traite_le = now()
+    where id = inscription_id_param and statut = 'en_attente';
+  if not found then
+    raise exception 'Cette inscription est introuvable ou a déjà été traitée';
+  end if;
 end;
 $$;
+
+-- La validation et le refus passent par des routes serveur authentifiées.
+revoke all on function public.valider_inscription(uuid) from public, anon, authenticated;
+revoke all on function public.refuser_inscription(uuid) from public, anon, authenticated;
+grant execute on function public.valider_inscription(uuid) to service_role;
+grant execute on function public.refuser_inscription(uuid) to service_role;
 
 -- ------------------------------------------------------------
 -- 3. ADMINISTRATEURS
@@ -263,8 +276,8 @@ drop policy if exists "Admin accès total contact" on messages_contact;
 drop policy if exists "Admin voit tous les admins" on administrateurs;
 drop policy if exists "Admin accès total jetons notifications" on membre_fcm_tokens;
 
--- Tout le monde peut créer une demande d'inscription et envoyer un message contact
-create policy "Inscription publique" on inscriptions for insert to anon, authenticated with check (true);
+-- Les demandes d’inscription sont créées par la route serveur; les visiteurs
+-- peuvent toujours envoyer un message depuis le formulaire de contact.
 create policy "Contact public" on messages_contact for insert to anon, authenticated with check (true);
 
 -- Contenu public en lecture (vitrine du site)

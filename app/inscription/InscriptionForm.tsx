@@ -6,7 +6,9 @@ import { createClient } from "@/lib/supabaseClient";
 const anneesScolaires = ["2025-2026", "2026-2027"];
 
 export default function InscriptionForm() {
-  const [statut, setStatut] = useState<"formulaire" | "envoi" | "envoye" | "erreur">("formulaire");
+  const [statut, setStatut] = useState<
+    "formulaire" | "envoi" | "envoye" | "envoye_sans_email" | "erreur"
+  >("formulaire");
   const [erreur, setErreur] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -31,32 +33,53 @@ export default function InscriptionForm() {
         photoUrl = data.publicUrl;
       }
 
-      const { error } = await supabase.from("inscriptions").insert({
-        prenom: formData.get("prenom"),
-        nom: formData.get("nom"),
-        classe: formData.get("classe"),
-        telephone: formData.get("telephone"),
-        email: formData.get("email"),
-        annee_scolaire: formData.get("annee_scolaire"),
-        photo_url: photoUrl,
+      const response = await fetch("/api/inscriptions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prenom: formData.get("prenom"),
+          nom: formData.get("nom"),
+          classe: formData.get("classe"),
+          telephone: formData.get("telephone"),
+          email: formData.get("email"),
+          annee_scolaire: formData.get("annee_scolaire"),
+          photo_url: photoUrl,
+        }),
       });
-
-      if (error) throw error;
-
-      setStatut("envoye");
-    } catch (err: any) {
-      setErreur(err.message ?? "Une erreur est survenue. Réessaie.");
+      const resultat: unknown = await response.json();
+      if (!resultat || typeof resultat !== "object") {
+        throw new Error("Réponse invalide du serveur.");
+      }
+      const donnees = resultat as { confirmationEnvoyee?: unknown; error?: unknown };
+      if (!response.ok) {
+        throw new Error(
+          typeof donnees.error === "string"
+            ? donnees.error
+            : "Impossible d’enregistrer ta demande. Réessaie."
+        );
+      }
+      setStatut(donnees.confirmationEnvoyee === true ? "envoye" : "envoye_sans_email");
+    } catch (err: unknown) {
+      setErreur(
+        err instanceof Error ? err.message : "Une erreur est survenue. Réessaie."
+      );
       setStatut("erreur");
     }
   }
 
-  if (statut === "envoye") {
+  if (statut === "envoye" || statut === "envoye_sans_email") {
     return (
       <div className="card" style={{ borderColor: "var(--electric)", background: "var(--blue-light)" }}>
-        <h2 style={{ color: "var(--navy)", fontSize: "1.3rem" }}>Demande envoyée !</h2>
+        <h2 style={{ color: "var(--navy)", fontSize: "1.3rem" }}>
+          {statut === "envoye" ? "Demande envoyée !" : "Demande enregistrée"}
+        </h2>
         <p style={{ color: "#335A98" }}>
-          Ta demande d'inscription est en attente de validation. L'administration
-          du club va vérifier tes informations et te contactera si nécessaire.
+          Ta demande d’inscription est en attente de validation par l’administration du club.
+        </p>
+        <p style={{ color: "#335A98", marginBottom: 0 }}>
+          {statut === "envoye"
+            ? "Un e-mail de confirmation vient de t’être envoyé."
+            : "L’e-mail de confirmation n’a pas pu être envoyé. Le club pourra quand même traiter ta demande ; contacte le bureau si tu as besoin d’aide."}
         </p>
       </div>
     );
