@@ -141,6 +141,7 @@ export async function genererReponseGemini(
 
   for (const modele of modelesDisponibles) {
     try {
+      const thinkingLevel = /flash/i.test(modele) ? "minimal" : options.thinkingLevel;
       geminiResponse = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/${modele}:generateContent`,
         {
@@ -157,8 +158,8 @@ export async function genererReponseGemini(
             })),
             generationConfig: {
               maxOutputTokens: options.maxOutputTokens ?? 600,
-              ...(options.thinkingLevel && /^models\/gemini-3(?:\.|-)/i.test(modele)
-                ? { thinkingConfig: { thinkingLevel: options.thinkingLevel } }
+              ...(thinkingLevel && /^models\/gemini-3(?:\.|-)/i.test(modele)
+                ? { thinkingConfig: { thinkingLevel } }
                 : {}),
             },
           }),

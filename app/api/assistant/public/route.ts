@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
     const answer = await genererReponseGemini(
       instructionSysteme,
       messagesValue as AssistantMessage[],
-      { maxOutputTokens: 600, thinkingLevel: "low" }
+      { maxOutputTokens: 900, thinkingLevel: "low" }
     );
     return NextResponse.json(
       { answer },
