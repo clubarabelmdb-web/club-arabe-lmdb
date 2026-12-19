@@ -17,6 +17,7 @@ export default function Footer() {
             <Link href="/a-propos">À propos</Link>
             <Link href="/actualites">Actualités</Link>
             <Link href="/activites">Activités</Link>
+            <Link href="/aide">Aide IA</Link>
             <Link href="/inscription">Rejoindre le club</Link>
           </nav>
         </div>

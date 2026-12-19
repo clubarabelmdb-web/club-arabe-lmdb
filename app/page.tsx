@@ -49,6 +49,9 @@ export default async function Accueil() {
               <Link href="/a-propos" className="btn home-hero-secondary">
                 Découvrir le club
               </Link>
+              <Link href="/aide" className="btn home-hero-secondary">
+                Besoin d’aide ?
+              </Link>
             </div>
           </div>
           <div className="home-hero-art" aria-hidden="true">

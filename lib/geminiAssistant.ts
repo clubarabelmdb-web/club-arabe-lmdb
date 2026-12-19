@@ -49,7 +49,8 @@ async function extraireErreur(response: Response): Promise<string | undefined> {
 
 export async function genererReponseGemini(
   instructionSysteme: string,
-  messages: AssistantMessage[]
+  messages: AssistantMessage[],
+  maxOutputTokens = 600
 ): Promise<string> {
   const geminiApiKey = process.env.GEMINI_API_KEY;
   if (!geminiApiKey) {
@@ -149,7 +150,7 @@ export async function genererReponseGemini(
               role: message.role === "assistant" ? "model" : "user",
               parts: [{ text: message.content.trim() }],
             })),
-            generationConfig: { maxOutputTokens: 600 },
+            generationConfig: { maxOutputTokens },
           }),
           signal: AbortSignal.timeout(25_000),
         }
