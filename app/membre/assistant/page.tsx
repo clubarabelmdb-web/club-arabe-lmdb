@@ -113,10 +113,10 @@ export default function AssistantMembre() {
           <p className="eyebrow-line" style={{ marginTop: 16 }}>
             Espace membre
           </p>
-          <h1 style={{ fontSize: "1.9rem" }}>Assistant IA</h1>
+          <h1 style={{ fontSize: "1.9rem" }}>Assistante IA</h1>
           <p style={{ color: "#335A98" }}>
             Pose une question sur ta carte, ton profil ou les cotisations enregistrées.
-            L’assistant ne peut rien modifier.
+            L’assistante ne peut rien modifier.
           </p>
 
           <div
@@ -149,12 +149,12 @@ export default function AssistantMembre() {
                     color: message.role === "user" ? "var(--white)" : undefined,
                   }}
                 >
-                  <strong>{message.role === "user" ? "Toi" : "Assistant"}</strong>
+                  <strong>{message.role === "user" ? "Toi" : "Assistante"}</strong>
                   <p style={{ margin: "6px 0 0" }}>{message.content}</p>
                 </div>
               ))
             )}
-            {envoi && <p role="status">L’assistant prépare une réponse…</p>}
+            {envoi && <p role="status">L’assistante prépare une réponse…</p>}
           </div>
 
           {erreur && (

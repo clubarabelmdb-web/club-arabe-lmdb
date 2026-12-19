@@ -543,11 +543,39 @@ export default function EspaceMembre() {
             )}
           </div>
 
-          <div style={{ marginTop: 20 }}>
-            <Link href="/membre/assistant" className="btn btn-outline">
-              🤖 Poser une question à l’assistant
+          <section
+            className="card"
+            aria-labelledby="assistant-membre-title"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 20,
+              marginTop: 24,
+              background: "linear-gradient(135deg, #FFFFFF 0%, #C3E6F9 100%)",
+            }}
+          >
+            <div style={{ flex: "1 1 280px" }}>
+              <p className="eyebrow-line" style={{ marginTop: 0 }}>
+                Accompagnement personnalisé
+              </p>
+              <h2 id="assistant-membre-title" style={{ fontSize: "1.25rem", margin: "0 0 8px" }}>
+                Ton assistante IA
+              </h2>
+              <p style={{ color: "#335A98", margin: 0 }}>
+                Pose tes questions sur ta carte, ton profil ou tes cotisations enregistrées.
+                L’assistante ne peut pas modifier ton compte.
+              </p>
+              <p style={{ color: "#335A98", fontSize: "0.85rem", margin: "8px 0 0" }}>
+                Ta fiche (nom, numéro de membre, classe, année scolaire, statut) et jusqu’à 20
+                paiements récents sont transmis à Google Gemini pour personnaliser ses réponses.
+              </p>
+            </div>
+            <Link href="/membre/assistant" className="btn btn-primary">
+              Parler avec l’assistante
             </Link>
-          </div>
+          </section>
 
           <div style={{ marginTop: 32 }}>
             <h2 style={{ fontSize: "1.2rem" }}>Mes cotisations et paiements</h2>
