@@ -3,6 +3,11 @@ export type AssistantMessage = {
   content: string;
 };
 
+export type GeminiGenerationOptions = {
+  maxOutputTokens?: number;
+  thinkingLevel?: "minimal" | "low" | "medium" | "high";
+};
+
 export class GeminiAssistantError extends Error {
   constructor(
     message: string,
@@ -50,7 +55,7 @@ async function extraireErreur(response: Response): Promise<string | undefined> {
 export async function genererReponseGemini(
   instructionSysteme: string,
   messages: AssistantMessage[],
-  maxOutputTokens = 600
+  options: GeminiGenerationOptions = {}
 ): Promise<string> {
   const geminiApiKey = process.env.GEMINI_API_KEY;
   if (!geminiApiKey) {
@@ -150,7 +155,12 @@ export async function genererReponseGemini(
               role: message.role === "assistant" ? "model" : "user",
               parts: [{ text: message.content.trim() }],
             })),
-            generationConfig: { maxOutputTokens },
+            generationConfig: {
+              maxOutputTokens: options.maxOutputTokens ?? 600,
+              ...(options.thinkingLevel && /^models\/gemini-3(?:\.|-)/i.test(modele)
+                ? { thinkingConfig: { thinkingLevel: options.thinkingLevel } }
+                : {}),
+            },
           }),
           signal: AbortSignal.timeout(25_000),
         }
