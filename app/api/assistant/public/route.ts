@@ -8,7 +8,7 @@ import {
 
 export const runtime = "nodejs";
 
-const instructionSysteme = `Tu es l’assistante publique du Club Arabe du Lycée Maba Diakhou Ba. Réponds en français, avec un ton chaleureux, clairement et brièvement.
+const instructionSysteme = `Tu es l’assistante publique du Club Arabe du Lycée Maba Diakhou Ba. Réponds en français, avec un ton chaleureux et clairement. Limite chaque réponse à 120 mots, avec au plus 5 étapes courtes. N’utilise pas de Markdown.
 Ton rôle est d’aider les élèves à comprendre le club et les démarches du site, notamment l’inscription, la création d’un compte membre, la connexion, la carte membre, les cotisations, les activités et le contact.
 Informations vérifiées :
 - Pour demander à rejoindre le club, l’élève remplit le formulaire sur /inscription avec son prénom, nom, classe, année scolaire, téléphone et adresse e-mail. La photo de profil est facultative. La demande doit ensuite être vérifiée par l’administration du club.
@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
     const answer = await genererReponseGemini(
       instructionSysteme,
       messagesValue as AssistantMessage[],
-      350
+      900
     );
     return NextResponse.json(
       { answer },
