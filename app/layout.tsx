@@ -20,6 +20,18 @@ export const metadata: Metadata = {
   title: "Club Arabe — Lycée Maba Diakhou Ba",
   description:
     "Site officiel du Club Arabe du Lycée Maba Diakhou Ba : inscriptions, actualités, activités et galerie.",
+  metadataBase: new URL(
+    (process.env.NEXT_PUBLIC_SITE_URL || "https://club-arabe-lmdb.vercel.app").replace(/\/+$/, "")
+  ),
+  authors: [{ name: "Club Arabe LMDB" }],
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "Club Arabe — Lycée Maba Diakhou Ba",
+  },
+  twitter: {
+    card: "summary",
+  },
 };
 
 export default function RootLayout({
