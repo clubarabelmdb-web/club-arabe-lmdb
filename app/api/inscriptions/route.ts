@@ -76,6 +76,51 @@ export async function POST(request: NextRequest) {
   }
 
   const supabaseAdmin = createAdminClient();
+  const emailPattern = email.replace(/[\\%_]/g, "\\$&");
+  const { data: membreExistant, error: rechercheMembreErreur } = await supabaseAdmin
+    .from("membres")
+    .select("id")
+    .ilike("email", emailPattern)
+    .limit(1)
+    .maybeSingle();
+  if (rechercheMembreErreur) {
+    console.error("Impossible de vérifier l’adresse e-mail du membre :", rechercheMembreErreur);
+    return NextResponse.json(
+      { error: "Impossible de vérifier cette adresse e-mail. Réessaie plus tard." },
+      { status: 500 }
+    );
+  }
+  if (membreExistant) {
+    return NextResponse.json(
+      {
+        error:
+          "Une fiche membre existe déjà avec cette adresse. Contacte l’administration si tu dois recréer ton compte.",
+      },
+      { status: 409 }
+    );
+  }
+
+  const { data: inscriptionEnAttente, error: rechercheInscriptionErreur } = await supabaseAdmin
+    .from("inscriptions")
+    .select("id")
+    .ilike("email", emailPattern)
+    .eq("statut", "en_attente")
+    .limit(1)
+    .maybeSingle();
+  if (rechercheInscriptionErreur) {
+    console.error("Impossible de vérifier les demandes d’inscription :", rechercheInscriptionErreur);
+    return NextResponse.json(
+      { error: "Impossible de vérifier cette adresse e-mail. Réessaie plus tard." },
+      { status: 500 }
+    );
+  }
+  if (inscriptionEnAttente) {
+    return NextResponse.json(
+      { error: "Une demande avec cette adresse e-mail est déjà en attente de traitement." },
+      { status: 409 }
+    );
+  }
+
   const { error: insertionErreur } = await supabaseAdmin.from("inscriptions").insert({
     prenom,
     nom,

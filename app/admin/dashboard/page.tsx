@@ -201,8 +201,12 @@ export default function Dashboard() {
     if (!confirmation) return;
 
     setEnCours(id);
-    const { error } = await supabase.from("membres").delete().eq("id", id);
-    if (error) alert("Erreur : " + error.message);
+    try {
+      await appelerApiAdmin("/api/admin/membres", { membreId: id });
+      setNotice("La fiche membre et son compte d’accès ont été supprimés.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Impossible de supprimer ce membre.");
+    }
     await chargerDonnees();
     setEnCours(null);
   }

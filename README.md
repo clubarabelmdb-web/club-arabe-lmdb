@@ -100,6 +100,11 @@ formulaire l’indique; les détails techniques sont disponibles dans les journa
 Vercel. Depuis l’onglet Membres, un administrateur peut renvoyer le lien
 d’activation.
 
+Une adresse e-mail déjà liée à une fiche membre ou à une demande en attente ne
+peut pas servir à une nouvelle inscription. Pour permettre une nouvelle
+inscription, un administrateur doit supprimer la fiche membre depuis le tableau
+de bord; cette action supprime également son compte d’accès.
+
 Les assistants IA utilisent l'API Gemini. Pour les activer, crée
 une clé API dans Google AI Studio puis ajoute-la dans les variables
 d'environnement Vercel sous `GEMINI_API_KEY` (sans préfixe `NEXT_PUBLIC_`).
