@@ -23,6 +23,7 @@ export default function ActivitesAdmin() {
   const [pret, setPret] = useState(false);
   const [activites, setActivites] = useState<Activite[]>([]);
   const [creation, setCreation] = useState(false);
+  const [notice, setNotice] = useState("");
 
   const [titre, setTitre] = useState("");
   const [description, setDescription] = useState("");
@@ -82,16 +83,51 @@ export default function ActivitesAdmin() {
         afficheUrl = data.publicUrl;
       }
 
-      const { error } = await supabase.from("activites").insert({
-        titre: titre.trim(),
-        description: description.trim() || null,
-        date_activite: dateActivite,
-        heure: heure.trim() || null,
-        lieu: lieu.trim() || null,
-        programme: programme.trim() || null,
-        affiche_url: afficheUrl,
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) throw new Error("Ta session a expiré. Reconnecte-toi.");
+
+      const response = await fetch("/api/admin/publications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`,
+        },
+        body: JSON.stringify({
+          type: "activite",
+          titre: titre.trim(),
+          description: description.trim() || null,
+          dateActivite,
+          heure: heure.trim() || null,
+          lieu: lieu.trim() || null,
+          programme: programme.trim() || null,
+          imageUrl: afficheUrl,
+        }),
       });
-      if (error) throw error;
+      const resultat: unknown = await response.json();
+      if (!resultat || typeof resultat !== "object") {
+        throw new Error("Réponse invalide du serveur.");
+      }
+      const donnees = resultat as {
+        error?: unknown;
+        emailEnvoye?: unknown;
+        nombreDestinataires?: unknown;
+        avertissement?: unknown;
+      };
+      if (!response.ok) {
+        throw new Error(
+          typeof donnees.error === "string"
+            ? donnees.error
+            : "Impossible de publier l’activité."
+        );
+      }
+
+      setNotice(
+        donnees.emailEnvoye === true
+          ? `Activité publiée et envoyée par e-mail à ${donnees.nombreDestinataires} membre(s).`
+          : typeof donnees.avertissement === "string"
+            ? donnees.avertissement
+            : "Activité publiée, mais l’e-mail n’a pas pu être envoyé."
+      );
 
       setTitre("");
       setDescription("");
@@ -101,8 +137,8 @@ export default function ActivitesAdmin() {
       setProgramme("");
       setAffiche(null);
       await chargerActivites();
-    } catch (err: any) {
-      alert("Erreur : " + err.message);
+    } catch (err: unknown) {
+      alert("Erreur : " + (err instanceof Error ? err.message : "publication impossible."));
     }
     setCreation(false);
   }
@@ -139,6 +175,7 @@ export default function ActivitesAdmin() {
 
       {/* FORMULAIRE */}
       <section className="container">
+        {notice && <p role="status" style={{ color: "var(--navy)" }}>{notice}</p>}
         <form onSubmit={creerActivite} className="card">
           <h2 style={{ fontSize: "1.15rem", marginBottom: 16 }}>Créer un événement</h2>
           <div className="field">

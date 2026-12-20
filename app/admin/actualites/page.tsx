@@ -21,6 +21,7 @@ export default function ActualitesAdmin() {
   const [pret, setPret] = useState(false);
   const [actualites, setActualites] = useState<Actualite[]>([]);
   const [publication, setPublication] = useState(false);
+  const [notice, setNotice] = useState("");
 
   const [titre, setTitre] = useState("");
   const [description, setDescription] = useState("");
@@ -77,21 +78,56 @@ export default function ActualitesAdmin() {
         imageUrl = data.publicUrl;
       }
 
-      const { error } = await supabase.from("actualites").insert({
-        titre: titre.trim(),
-        description: description.trim(),
-        auteur: auteur.trim() || null,
-        image_url: imageUrl,
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) throw new Error("Ta session a expiré. Reconnecte-toi.");
+
+      const response = await fetch("/api/admin/publications", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${sessionData.session.access_token}`,
+        },
+        body: JSON.stringify({
+          type: "actualite",
+          titre: titre.trim(),
+          description: description.trim(),
+          auteur: auteur.trim() || null,
+          imageUrl,
+        }),
       });
-      if (error) throw error;
+      const resultat: unknown = await response.json();
+      if (!resultat || typeof resultat !== "object") {
+        throw new Error("Réponse invalide du serveur.");
+      }
+      const donnees = resultat as {
+        error?: unknown;
+        emailEnvoye?: unknown;
+        nombreDestinataires?: unknown;
+        avertissement?: unknown;
+      };
+      if (!response.ok) {
+        throw new Error(
+          typeof donnees.error === "string"
+            ? donnees.error
+            : "Impossible de publier l’actualité."
+        );
+      }
+
+      setNotice(
+        donnees.emailEnvoye === true
+          ? `Actualité publiée et envoyée par e-mail à ${donnees.nombreDestinataires} membre(s).`
+          : typeof donnees.avertissement === "string"
+            ? donnees.avertissement
+            : "Actualité publiée, mais l’e-mail n’a pas pu être envoyé."
+      );
 
       setTitre("");
       setDescription("");
       setAuteur("");
       setImage(null);
       await chargerActualites();
-    } catch (err: any) {
-      alert("Erreur : " + err.message);
+    } catch (err: unknown) {
+      alert("Erreur : " + (err instanceof Error ? err.message : "publication impossible."));
     }
     setPublication(false);
   }
@@ -128,6 +164,7 @@ export default function ActualitesAdmin() {
 
       {/* FORMULAIRE */}
       <section className="container">
+        {notice && <p role="status" style={{ color: "var(--navy)" }}>{notice}</p>}
         <form onSubmit={publier} className="card">
           <div className="field">
             <label htmlFor="titre">Titre</label>

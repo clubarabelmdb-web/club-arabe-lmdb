@@ -105,6 +105,10 @@ peut pas servir à une nouvelle inscription. Pour permettre une nouvelle
 inscription, un administrateur doit supprimer la fiche membre depuis le tableau
 de bord; cette action supprime également son compte d’accès.
 
+La publication d’une nouvelle actualité ou activité envoie une notification aux
+adresses des membres actifs. Les destinataires sont en copie cachée; les
+publications existantes ne sont pas envoyées rétroactivement.
+
 Les assistants IA utilisent l'API Gemini. Pour les activer, crée
 une clé API dans Google AI Studio puis ajoute-la dans les variables
 d'environnement Vercel sous `GEMINI_API_KEY` (sans préfixe `NEXT_PUBLIC_`).
