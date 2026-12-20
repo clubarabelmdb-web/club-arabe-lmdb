@@ -14,20 +14,56 @@ export default function DefinirMotDePasse() {
   const [confirmation, setConfirmation] = useState("");
   const [erreur, setErreur] = useState("");
   const [enCours, setEnCours] = useState(false);
+  const [verificationEnCours, setVerificationEnCours] = useState(false);
   const [succes, setSucces] = useState(false);
   const [destinationAdmin, setDestinationAdmin] = useState(false);
+  const [tokenHash, setTokenHash] = useState("");
+  const [typeLien, setTypeLien] = useState<"invite" | "recovery" | null>(null);
 
   useEffect(() => {
-    // Le lien reçu par e-mail contient les informations de session dans
-    // l'adresse ; le client Supabase les détecte automatiquement.
-    setDestinationAdmin(
-      new URLSearchParams(window.location.search).get("destination") === "admin"
-    );
+    const params = new URLSearchParams(window.location.search);
+    setDestinationAdmin(params.get("destination") === "admin");
+    const token = params.get("token_hash");
+    const type = params.get("type");
+    if (token && (type === "invite" || type === "recovery")) {
+      setTokenHash(token);
+      setTypeLien(type);
+      setPret(true);
+      return;
+    }
+
     supabase.auth.getSession().then(({ data }) => {
       setSessionValide(!!data.session);
       setPret(true);
     });
   }, []);
+
+  async function activerCompte() {
+    if (!tokenHash || !typeLien) return;
+
+    setVerificationEnCours(true);
+    setErreur("");
+    const { data, error: verificationErreur } = await supabase.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: typeLien,
+    });
+    setVerificationEnCours(false);
+
+    if (verificationErreur || !data.session) {
+      setErreur(
+        "Ce lien est invalide ou a expiré. Demande à l’administration de t’envoyer un nouveau lien."
+      );
+      return;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete("token_hash");
+    url.searchParams.delete("type");
+    window.history.replaceState({}, "", url);
+    setTokenHash("");
+    setTypeLien(null);
+    setSessionValide(true);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,6 +95,27 @@ export default function DefinirMotDePasse() {
     return (
       <main className="container section">
         <p>Chargement...</p>
+      </main>
+    );
+  }
+
+  if (!sessionValide && tokenHash && typeLien) {
+    return (
+      <main className="container section" style={{ maxWidth: 480 }}>
+        <p className="eyebrow-line">Espace membre</p>
+        <h1 style={{ fontSize: "1.7rem" }}>Active ton espace membre</h1>
+        <p style={{ color: "#335A98" }}>
+          Clique ci-dessous pour confirmer ton adresse e-mail et choisir ton mot de passe.
+        </p>
+        {erreur && <p role="alert" style={{ color: "#007FFF" }}>{erreur}</p>}
+        <button
+          type="button"
+          className="btn btn-primary"
+          disabled={verificationEnCours}
+          onClick={activerCompte}
+        >
+          {verificationEnCours ? "Activation..." : "Activer mon espace membre"}
+        </button>
       </main>
     );
   }

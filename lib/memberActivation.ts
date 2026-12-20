@@ -19,15 +19,10 @@ export async function envoyerInvitationMembre(
   }
 
   const email = membre.email.trim().toLowerCase();
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://club-arabe-lmdb.vercel.app"
-  ).replace(/\/+$/, "");
-  const redirectTo = `${siteUrl}/membre/definir-mot-de-passe`;
   let typeLien: "invite" | "recovery" = membre.user_id ? "recovery" : "invite";
   let { data, error } = await supabaseAdmin.auth.admin.generateLink({
     type: typeLien,
     email,
-    options: { redirectTo },
   });
 
   if (error && typeLien === "invite") {
@@ -35,11 +30,16 @@ export async function envoyerInvitationMembre(
     ({ data, error } = await supabaseAdmin.auth.admin.generateLink({
       type: typeLien,
       email,
-      options: { redirectTo },
     }));
   }
 
-  if (error || !data?.user || !data.properties?.action_link) {
+  const verificationType = data?.properties?.verification_type;
+  if (
+    error ||
+    !data?.user ||
+    !data.properties?.hashed_token ||
+    (verificationType !== "invite" && verificationType !== "recovery")
+  ) {
     console.error("Impossible de générer le lien d’activation du membre.", {
       code: error?.name ?? "LIEN_INVALIDE",
     });
@@ -90,5 +90,17 @@ export async function envoyerInvitationMembre(
     }
   }
 
-  await envoyerLienActivation(email, membre.prenom, membre.numero_membre, data.properties.action_link);
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://club-arabe-lmdb.vercel.app"
+  ).replace(/\/+$/, "");
+  const lienActivation = new URL(`${siteUrl}/membre/definir-mot-de-passe`);
+  lienActivation.searchParams.set("token_hash", data.properties.hashed_token);
+  lienActivation.searchParams.set("type", verificationType);
+
+  await envoyerLienActivation(
+    email,
+    membre.prenom,
+    membre.numero_membre,
+    lienActivation.toString()
+  );
 }
