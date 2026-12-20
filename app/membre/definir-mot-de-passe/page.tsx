@@ -12,6 +12,8 @@ export default function DefinirMotDePasse() {
   const [sessionValide, setSessionValide] = useState(false);
   const [motDePasse, setMotDePasse] = useState("");
   const [confirmation, setConfirmation] = useState("");
+  const [motDePasseVisible, setMotDePasseVisible] = useState(false);
+  const [confirmationVisible, setConfirmationVisible] = useState(false);
   const [erreur, setErreur] = useState("");
   const [enCours, setEnCours] = useState(false);
   const [verificationEnCours, setVerificationEnCours] = useState(false);
@@ -161,10 +163,21 @@ export default function DefinirMotDePasse() {
           </p>
           <form onSubmit={handleSubmit}>
             <div className="field">
-              <label htmlFor="motDePasse">Mot de passe</label>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <label htmlFor="motDePasse">Mot de passe</label>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  style={{ padding: "4px 10px", fontSize: "0.85rem" }}
+                  aria-pressed={motDePasseVisible}
+                  onClick={() => setMotDePasseVisible((visible) => !visible)}
+                >
+                  {motDePasseVisible ? "Masquer" : "Afficher"}
+                </button>
+              </div>
               <input
                 id="motDePasse"
-                type="password"
+                type={motDePasseVisible ? "text" : "password"}
                 value={motDePasse}
                 onChange={(e) => setMotDePasse(e.target.value)}
                 required
@@ -172,10 +185,21 @@ export default function DefinirMotDePasse() {
               />
             </div>
             <div className="field">
-              <label htmlFor="confirmation">Confirmer le mot de passe</label>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <label htmlFor="confirmation">Confirmer le mot de passe</label>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  style={{ padding: "4px 10px", fontSize: "0.85rem" }}
+                  aria-pressed={confirmationVisible}
+                  onClick={() => setConfirmationVisible((visible) => !visible)}
+                >
+                  {confirmationVisible ? "Masquer" : "Afficher"}
+                </button>
+              </div>
               <input
                 id="confirmation"
-                type="password"
+                type={confirmationVisible ? "text" : "password"}
                 value={confirmation}
                 onChange={(e) => setConfirmation(e.target.value)}
                 required
