@@ -1,156 +1,65 @@
-import Link from "next/link";
-import GeometricPattern from "@/components/GeometricPattern";
 import { createClient } from "@/lib/supabaseClient";
 
+export const metadata = { title: "Activités — Club Arabe LMDB" };
 export const revalidate = 60;
 
-async function getDerniereActualite() {
+async function getActivites() {
   try {
     const supabase = createClient();
     const { data } = await supabase
-      .from("actualites")
-      .select("titre, description, publie_le")
-      .order("publie_le", { ascending: false })
-      .limit(3);
+      .from("activites")
+      .select("*")
+      .order("date_activite", { ascending: true });
     return data ?? [];
   } catch {
     return [];
   }
 }
 
-export default async function Accueil() {
-  const actualites = await getDerniereActualite();
+export default async function Activites() {
+  const activites = await getActivites();
 
   return (
     <main>
-      {/* HERO */}
-      <section
-        style={{
-          background: "linear-gradient(115deg, #FFFFFF 0%, #FFFFFF 65%, #C3E6F9 100%)",
-          color: "var(--navy)",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <GeometricPattern
-          color="#00BFFD"
-          opacity={0.18}
-          className="hero-pattern"
-        />
-        <div
-          className="container hero-grid"
-          style={{
-            position: "relative",
-            padding: "96px 24px 88px",
-          }}
-        >
-          <div>
-            <p className="eyebrow-line" style={{ color: "var(--electric)" }}>
-              Lycée Maba Diakhou Ba
-            </p>
-            <h1 style={{ fontSize: "clamp(2.2rem, 5vw, 3.4rem)", maxWidth: "16ch" }}>
-              Le Club Arabe : langue, culture et savoir partagés
-            </h1>
-            <p style={{ color: "var(--ink-muted)", fontSize: "1.1rem", maxWidth: "48ch" }}>
-              Un espace dédié à la langue arabe, à la culture, à l'apprentissage,
-              au partage et aux activités éducatives et culturelles.
-            </p>
-            <div style={{ display: "flex", gap: 16, marginTop: 24, flexWrap: "wrap" }}>
-              <Link href="/inscription" className="btn btn-sky">
-                S'inscrire au club
-              </Link>
-              <Link
-                href="/a-propos"
-                className="btn"
-                style={{ border: "1.5px solid var(--navy)", color: "var(--navy)" }}
-              >
-                Découvrir le club
-              </Link>
-            </div>
-          </div>
+      <section className="overflow-hidden bg-navyclub py-16 text-white md:py-20">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-skyclub">Agenda du club</p>
+          <h1 className="mb-5 max-w-[14ch] text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.02] text-white">
+            Nos activités à venir
+          </h1>
+          <p className="max-w-[56ch] text-lg leading-8 text-white/65">
+            Ateliers, conférences, compétitions et moments culturels réunis dans un même calendrier.
+          </p>
         </div>
       </section>
 
-      {/* OBJECTIFS */}
-      <section className="section">
-        <div className="container">
-          <p className="eyebrow-line">Ce que propose le club</p>
-          <h2 style={{ fontSize: "1.9rem", maxWidth: "30ch" }}>
-            Apprendre, débattre et célébrer la culture arabe ensemble
-          </h2>
-          <div
-            className="grid-3"
-            style={{ marginTop: 36 }}
-          >
-            {[
-              {
-                titre: "Apprentissage de l'arabe",
-                texte: "Cours, ateliers de langue et de calligraphie ouverts à tous les niveaux.",
-              },
-              {
-                titre: "Conférences & débats",
-                texte: "Rencontres, concours de récitation et discussions sur la culture arabe.",
-              },
-              {
-                titre: "Journées culturelles",
-                texte: "Événements et activités éducatives tout au long de l'année scolaire.",
-              },
-            ].map((item) => (
-              <div key={item.titre} className="card">
-                <h3 style={{ fontSize: "1.15rem", color: "var(--navy)" }}>{item.titre}</h3>
-                <p style={{ color: "#335A98" }}>{item.texte}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <hr className="divider" />
-
-      {/* ACTUALITÉS RÉCENTES */}
-      <section className="section">
-        <div className="container">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-            <div>
-              <p className="eyebrow-line">Dernières nouvelles</p>
-              <h2 style={{ fontSize: "1.9rem" }}>Actualités du club</h2>
+      <section className="py-16 md:py-20">
+        <div className="mx-auto max-w-[1180px] px-7">
+          {activites.length === 0 ? (
+            <div className="rounded-[28px] border border-blueclubLight bg-white p-10 text-center text-[#335A98] shadow-soft">
+              Aucun événement n’est publié pour le moment.
             </div>
-            <Link href="/actualites" style={{ color: "var(--electric)", fontWeight: 600, textDecoration: "none" }}>
-              Voir tout
-            </Link>
-          </div>
-
-          {actualites.length === 0 ? (
-            <p style={{ color: "#335A98", marginTop: 24 }}>
-              Aucune actualité publiée pour le moment. Revenez bientôt !
-            </p>
           ) : (
-            <div className="grid-3" style={{ marginTop: 32 }}>
-              {actualites.map((a: any, i: number) => (
-                <div key={i} className="card">
-                  <h3 style={{ fontSize: "1.1rem" }}>{a.titre}</h3>
-                  <p style={{ color: "#335A98" }}>{a.description?.slice(0, 110)}…</p>
-                </div>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {activites.map((a: any) => (
+                <article key={a.id} className="overflow-hidden rounded-[24px] border border-blueclubLight bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-hover">
+                  {a.affiche_url && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={a.affiche_url} alt="" className="h-56 w-full object-cover" />
+                  )}
+                  <div className="p-7">
+                    <div className="mb-4 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-[0.08em] text-electric">
+                      <span>{new Date(`${a.date_activite}T00:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</span>
+                      {a.heure && <span>· {a.heure}</span>}
+                      {a.lieu && <span>· {a.lieu}</span>}
+                    </div>
+                    <h2 className="text-xl">{a.titre}</h2>
+                    {a.description && <p className="mb-0 leading-7 text-[#335A98]">{a.description}</p>}
+                  </div>
+                </article>
               ))}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* CTA FINAL */}
-      <section
-        className="section"
-        style={{ background: "var(--blue-light)", textAlign: "center" }}
-      >
-        <div className="container">
-          <h2 style={{ fontSize: "1.8rem" }}>Envie de rejoindre le Club Arabe ?</h2>
-          <p style={{ margin: "0 auto 24px", color: "#335A98" }}>
-            L'inscription ne prend que quelques minutes. Ta demande sera examinée
-            par l'administration du club avant validation.
-          </p>
-          <Link href="/inscription" className="btn btn-primary">
-            Remplir le formulaire d'inscription
-          </Link>
         </div>
       </section>
     </main>

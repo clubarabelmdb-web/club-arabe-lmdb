@@ -29,13 +29,15 @@ export default async function APropos() {
 
   return (
     <main>
-      <section className="section" style={{ paddingBottom: 24 }}>
-        <div className="container">
-          <p className="eyebrow-line">À propos</p>
-          <h1 style={{ fontSize: "2.2rem", maxWidth: "24ch" }}>
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#fafdff_0%,#edf8ff_100%)] py-20">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-electric before:h-0.5 before:w-6 before:bg-skyclub before:content-['']">
+            À propos
+          </p>
+          <h1 className="max-w-[18ch] text-[clamp(2.5rem,7vw,5rem)] leading-[1.02] text-navyclub">
             Le Club Arabe du Lycée Maba Diakhou Ba
           </h1>
-          <p style={{ fontSize: "1.05rem", color: "#335A98" }}>
+          <p className="max-w-[62ch] text-lg leading-8 text-[#335A98]">
             Notre mission est de faire vivre la langue et la culture arabes au
             sein du lycée, à travers l'apprentissage, le partage et des
             activités éducatives ouvertes à tous les élèves.
@@ -43,21 +45,21 @@ export default async function APropos() {
         </div>
       </section>
 
-      <hr className="divider" />
-
-      <section className="section">
-        <div className="container grid-2">
-          <div>
-            <h2 style={{ fontSize: "1.4rem" }}>Notre vision</h2>
-            <p style={{ color: "#335A98" }}>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto grid max-w-[1180px] gap-6 px-7 md:grid-cols-2">
+          <div className="rounded-[28px] border border-blueclubLight bg-white p-8 shadow-soft md:p-10">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-skyclub">01</p>
+            <h2 className="text-[1.5rem]">Notre vision</h2>
+            <p className="mb-0 text-[#335A98]">
               Faire du Club Arabe un espace vivant où chaque élève peut
               découvrir la richesse de la langue et de la culture arabes, dans
               un cadre convivial et éducatif.
             </p>
           </div>
-          <div>
-            <h2 style={{ fontSize: "1.4rem" }}>Nos objectifs</h2>
-            <p style={{ color: "#335A98" }}>
+          <div className="rounded-[28px] border border-blueclubLight bg-white p-8 shadow-soft md:p-10">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-skyclub">02</p>
+            <h2 className="text-[1.5rem]">Nos objectifs</h2>
+            <p className="mb-0 text-[#335A98]">
               Encourager l'apprentissage de l'arabe, organiser des activités
               culturelles régulières, et créer des liens entre les élèves
               autour d'un intérêt commun.
@@ -66,30 +68,15 @@ export default async function APropos() {
         </div>
       </section>
 
-      <hr className="divider" />
-
-      <section className="section">
-        <div className="container">
-          <p className="eyebrow-line">Nos activités</p>
-          <h2 style={{ fontSize: "1.6rem" }}>Ce que nous organisons</h2>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 12,
-              marginTop: 20,
-            }}
-          >
+      <section className="bg-navyclub py-16 md:py-20">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-skyclub">Nos activités</p>
+          <h2 className="mb-8 text-white">Ce que nous organisons</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {activites.map((a) => (
               <span
                 key={a}
-                style={{
-                  border: "1.5px solid var(--electric)",
-                  color: "var(--navy)",
-                  padding: "8px 16px",
-                  borderRadius: 3,
-                  fontSize: "0.95rem",
-                }}
+                className="rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4 text-sm font-semibold text-white/85"
               >
                 {a}
               </span>
@@ -98,17 +85,18 @@ export default async function APropos() {
         </div>
       </section>
 
-      <hr className="divider" />
-
-      <section className="section">
-        <div className="container">
-          <p className="eyebrow-line">Organisation</p>
-          <h2 style={{ fontSize: "1.6rem" }}>Le bureau du club</h2>
-          <div className="grid-4" style={{ marginTop: 24 }}>
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-electric">Organisation</p>
+          <h2>Le bureau du club</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {bureau.map((b: any) => (
-              <div key={b.id} className="card" style={{ textAlign: "center" }}>
-                <p style={{ fontWeight: 600, color: "var(--navy)" }}>{b.poste}</p>
-                <p style={{ color: "#335A98" }}>{b.nom}</p>
+              <div key={b.id} className="rounded-[24px] border border-blueclubLight bg-white p-6 text-center shadow-soft">
+                <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-full bg-blueclubLight font-display text-xl font-bold text-navyclub">
+                  {String(b.nom).charAt(0)}
+                </div>
+                <p className="mb-1 font-bold text-navyclub">{b.poste}</p>
+                <p className="mb-0 text-[#335A98]">{b.nom}</p>
               </div>
             ))}
           </div>

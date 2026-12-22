@@ -213,8 +213,11 @@ export default function Dashboard() {
 
   if (!pret) {
     return (
-      <main className="container section">
-        <p>Vérification des accès...</p>
+      <main className="grid min-h-screen place-items-center bg-[#07162f] text-white">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-white/15 border-t-skyclub" />
+          <p className="text-sm text-white/60">Vérification des accès...</p>
+        </div>
       </main>
     );
   }
@@ -222,238 +225,163 @@ export default function Dashboard() {
   const enAttente = inscriptions.filter((i) => i.statut === "en_attente");
 
   return (
-    <main>
-      <section className="section" style={{ paddingBottom: 24 }}>
-        <div className="container">
-          <p className="eyebrow-line">Espace administrateur</p>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-            <h1 style={{ fontSize: "1.9rem", margin: 0 }}>Tableau de bord</h1>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <Link href="/admin/verification" className="btn btn-outline">
-                🪪 Vérifier une carte
-              </Link>
-              <Link href="/admin/assistant" className="btn btn-outline">
-                🤖 Assistant IA
-              </Link>
-              <Link href="/admin/galerie" className="btn btn-outline">
-                📸 Gérer la galerie
-              </Link>
-              <Link href="/admin/paiements" className="btn btn-outline">
-                💰 Paiements
-              </Link>
-              <Link href="/admin/infos-paiement" className="btn btn-outline">
-                📲 Infos Wave/OM
-              </Link>
-              <Link href="/admin/notifications" className="btn btn-outline">
-                🔔 Notifications
-              </Link>
-              <Link href="/admin/actualites" className="btn btn-outline">
-                📰 Actualités
-              </Link>
-              <Link href="/admin/activites" className="btn btn-outline">
-                📅 Activités
-              </Link>
-              <Link href="/admin/bureau" className="btn btn-outline">
-                👥 Bureau
-              </Link>
-              {superAdmin && (
-                <Link href="/admin/administrateurs" className="btn btn-outline">
-                  🔐 Administrateurs
-                </Link>
+    <main className="min-h-screen bg-[#f4f7fb] text-navyclub lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside className="fixed hidden h-screen w-[240px] flex-col border-r border-white/10 bg-[#07162f] px-4 py-6 text-white lg:flex">
+        <Link href="/" className="mb-8 flex items-center gap-3 px-2 no-underline">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-skyclub font-display text-lg font-bold text-navyclub">A</span>
+          <span>
+            <strong className="block font-display text-sm">Club Arabe</strong>
+            <small className="text-[10px] uppercase tracking-[0.16em] text-white/40">Administration</small>
+          </span>
+        </Link>
+        <nav className="space-y-1 text-sm">
+          <Link href="/admin/dashboard" className="flex rounded-xl bg-white/10 px-3 py-2.5 font-semibold text-white no-underline">Vue générale</Link>
+          <Link href="/admin/verification" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Cartes membres</Link>
+          <Link href="/admin/paiements" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Paiements</Link>
+          <Link href="/admin/actualites" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Actualités</Link>
+          <Link href="/admin/activites" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Activités</Link>
+          <Link href="/admin/galerie" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Galerie</Link>
+          <Link href="/admin/notifications" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Notifications</Link>
+          <Link href="/admin/assistant" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Assistant IA</Link>
+          {superAdmin && (
+            <Link href="/admin/administrateurs" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Administrateurs</Link>
+          )}
+        </nav>
+        <button
+          type="button"
+          onClick={async () => {
+            await supabase.auth.signOut();
+            router.push("/admin");
+          }}
+          className="mt-auto rounded-xl border border-white/10 px-3 py-2.5 text-left text-sm text-white/55 transition hover:border-red-400/30 hover:text-red-200"
+        >
+          Se déconnecter
+        </button>
+      </aside>
+
+      <div className="lg:col-start-2">
+        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-[#dfe7f1] bg-white/90 px-5 backdrop-blur-xl sm:px-8">
+          <div>
+            <p className="mb-0 text-xs font-bold uppercase tracking-[0.14em] text-[#7790af]">Espace administrateur</p>
+            <h1 className="mb-0 font-display text-xl text-navyclub sm:text-2xl">Tableau de bord</h1>
+          </div>
+          <Link href="/" className="rounded-full border border-[#dfe7f1] px-4 py-2 text-sm font-semibold text-navyclub no-underline transition hover:border-electric hover:text-electric">
+            Voir le site
+          </Link>
+        </header>
+
+        <div className="mx-auto max-w-[1400px] px-5 py-7 sm:px-8">
+          {notice && (
+            <p role="status" className="mb-5 rounded-2xl border border-electric/15 bg-white px-5 py-4 text-sm shadow-soft">
+              {notice}
+            </p>
+          )}
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-[20px] border border-[#e1e8f1] bg-white p-5 shadow-[0_10px_30px_rgba(28,67,117,0.05)]">
+              <p className="mb-1 text-sm text-[#7890aa]">Membres actifs</p>
+              <p className="mb-0 text-3xl font-bold text-navyclub">{membres.length}</p>
+            </div>
+            <div className="rounded-[20px] border border-[#e1e8f1] bg-white p-5 shadow-[0_10px_30px_rgba(28,67,117,0.05)]">
+              <p className="mb-1 text-sm text-[#7890aa]">Demandes en attente</p>
+              <p className="mb-0 text-3xl font-bold text-electric">{enAttente.length}</p>
+            </div>
+            <Link href="/admin/paiements" className="rounded-[20px] border border-[#e1e8f1] bg-white p-5 no-underline shadow-[0_10px_30px_rgba(28,67,117,0.05)] transition hover:-translate-y-1 hover:border-skyclub">
+              <p className="mb-1 text-sm text-[#7890aa]">Gestion financière</p>
+              <p className="mb-0 text-lg font-bold text-navyclub">Ouvrir</p>
+            </Link>
+            <Link href="/admin/actualites" className="rounded-[20px] border border-[#e1e8f1] bg-white p-5 no-underline shadow-[0_10px_30px_rgba(28,67,117,0.05)] transition hover:-translate-y-1 hover:border-skyclub">
+              <p className="mb-1 text-sm text-[#7890aa]">Contenu du site</p>
+              <p className="mb-0 text-lg font-bold text-navyclub">Publier</p>
+            </Link>
+          </div>
+
+          <section className="mt-7 overflow-hidden rounded-[24px] border border-[#e1e8f1] bg-white shadow-[0_14px_40px_rgba(28,67,117,0.06)]">
+            <div className="flex border-b border-[#edf1f6] px-5 sm:px-6">
+              {(["demandes", "membres"] as const).map((o) => (
+                <button
+                  key={o}
+                  onClick={() => setOnglet(o)}
+                  className={`border-b-2 px-1 py-5 text-sm font-semibold transition sm:mr-8 ${
+                    onglet === o
+                      ? "border-electric text-navyclub"
+                      : "border-transparent text-[#7890aa]"
+                  }`}
+                >
+                  {o === "demandes" ? `Demandes · ${enAttente.length}` : `Membres · ${membres.length}`}
+                </button>
+              ))}
+            </div>
+
+            <div className="p-5 sm:p-6">
+              {onglet === "demandes" ? (
+                enAttente.length === 0 ? (
+                  <div className="py-16 text-center">
+                    <p className="mb-1 font-semibold text-navyclub">Toutes les demandes ont été traitées</p>
+                    <p className="mb-0 text-sm text-[#7890aa]">Les nouvelles inscriptions apparaîtront ici.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {enAttente.map((i) => (
+                      <div key={i.id} className="flex flex-col gap-4 rounded-2xl border border-[#edf1f6] p-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex min-w-0 items-center gap-3">
+                          {i.photo_url ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={i.photo_url} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+                          ) : (
+                            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blueclubLight font-bold text-navyclub">
+                              {i.prenom[0]}{i.nom[0]}
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="mb-0 font-bold text-navyclub">{i.prenom} {i.nom}</p>
+                            <p className="mb-0 truncate text-sm text-[#7890aa]">{i.classe} · {i.annee_scolaire} · {i.telephone}</p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <button className="rounded-xl bg-navyclub px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-electric disabled:opacity-50" disabled={enCours === i.id} onClick={() => valider(i.id)}>Valider</button>
+                          <button className="rounded-xl border border-[#dfe7f1] px-4 py-2.5 text-sm font-semibold text-[#7890aa] transition hover:border-red-300 hover:text-red-600 disabled:opacity-50" disabled={enCours === i.id} onClick={() => refuser(i.id)}>Refuser</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )
+              ) : membres.length === 0 ? (
+                <p className="py-16 text-center text-[#7890aa]">Aucun membre pour le moment.</p>
+              ) : (
+                <>
+                  <div className="mb-4 flex justify-end">
+                    <button className="rounded-xl border border-[#dfe7f1] px-4 py-2.5 text-sm font-semibold text-navyclub transition hover:border-electric" onClick={exporterCSV}>Exporter en CSV</button>
+                  </div>
+                  <div className="space-y-3">
+                    {membres.map((m) => (
+                      <div key={m.id} className="flex flex-col gap-4 rounded-2xl border border-[#edf1f6] p-4 xl:flex-row xl:items-center xl:justify-between">
+                        <div className="flex items-center gap-3">
+                          {m.photo_url ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={m.photo_url} alt="" className="h-12 w-12 rounded-xl object-cover" />
+                          ) : (
+                            <div className="grid h-12 w-12 place-items-center rounded-xl bg-blueclubLight font-bold text-navyclub">{m.prenom[0]}{m.nom[0]}</div>
+                          )}
+                          <div>
+                            <p className="mb-0 font-bold text-navyclub">{m.prenom} {m.nom}</p>
+                            <p className="mb-0 text-sm text-[#7890aa]">{m.classe} · {m.numero_membre}</p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <button className="rounded-xl bg-skyclub/10 px-3 py-2 text-xs font-bold text-navyclub" onClick={() => copierMessage(m)}>{copie === m.id ? "Copié !" : "Copier message"}</button>
+                          <button className="rounded-xl border border-[#dfe7f1] px-3 py-2 text-xs font-bold text-navyclub disabled:opacity-50" disabled={enCours === m.id} onClick={() => envoyerLienActivation(m)}>Renvoyer lien</button>
+                          <button className="rounded-xl border border-red-100 px-3 py-2 text-xs font-bold text-red-500 disabled:opacity-50" disabled={enCours === m.id} onClick={() => supprimerMembre(m.id, `${m.prenom} ${m.nom}`)}>Supprimer</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
-          </div>
-
-          <div className="grid-4" style={{ marginTop: 24 }}>
-            <div className="card">
-              <p style={{ fontSize: "2rem", color: "var(--navy)", margin: 0 }}>
-                {membres.length}
-              </p>
-              <p style={{ color: "#335A98", margin: 0 }}>Membres</p>
-            </div>
-            <div className="card">
-              <p style={{ fontSize: "2rem", color: "var(--sky)", margin: 0 }}>{enAttente.length}</p>
-              <p style={{ color: "#335A98", margin: 0 }}>Demandes en attente</p>
-            </div>
-          </div>
+          </section>
         </div>
-      </section>
-
-      <section className="container">
-        {notice && (
-          <p role="status" style={{ color: "var(--navy)", marginTop: 16 }}>
-            {notice}
-          </p>
-        )}
-        <div style={{ display: "flex", gap: 8, borderBottom: "1px solid var(--line)" }}>
-          {(["demandes", "membres"] as const).map((o) => (
-            <button
-              key={o}
-              onClick={() => setOnglet(o)}
-              className="btn"
-              style={{
-                borderRadius: 0,
-                background: "transparent",
-                borderBottom: onglet === o ? "3px solid var(--electric)" : "3px solid transparent",
-                color: onglet === o ? "var(--navy)" : "#335A98",
-                padding: "10px 4px",
-                marginRight: 24,
-              }}
-            >
-              {o === "demandes" ? `Demandes (${enAttente.length})` : `Membres (${membres.length})`}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          {onglet === "demandes" ? (
-            enAttente.length === 0 ? (
-              <p style={{ color: "#335A98" }}>Aucune demande en attente.</p>
-            ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                {enAttente.map((i) => (
-                  <div key={i.id} className="card" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
-                    <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-                      {i.photo_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={i.photo_url}
-                          alt={`${i.prenom} ${i.nom}`}
-                          style={{ width: 52, height: 52, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
-                        />
-                      ) : (
-                        <div
-                          style={{
-                            width: 52,
-                            height: 52,
-                            borderRadius: "50%",
-                            background: "var(--blue-light)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            fontWeight: 700,
-                            color: "var(--navy)",
-                            flexShrink: 0,
-                          }}
-                        >
-                          {i.prenom[0]}
-                          {i.nom[0]}
-                        </div>
-                      )}
-                      <div>
-                        <p style={{ fontWeight: 600, margin: 0 }}>
-                          {i.prenom} {i.nom}
-                        </p>
-                        <p style={{ color: "#335A98", margin: 0 }}>
-                          {i.classe} · {i.annee_scolaire} · {i.telephone} · {i.email}
-                        </p>
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", gap: 10 }}>
-                      <button
-                        className="btn btn-primary"
-                        disabled={enCours === i.id}
-                        onClick={() => valider(i.id)}
-                      >
-                        ✅ Valider
-                      </button>
-                      <button
-                        className="btn btn-outline"
-                        disabled={enCours === i.id}
-                        onClick={() => refuser(i.id)}
-                      >
-                        ❌ Refuser
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )
-          ) : membres.length === 0 ? (
-            <p style={{ color: "#335A98" }}>Aucun membre pour le moment.</p>
-          ) : (
-            <>
-              <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 16 }}>
-                <button className="btn btn-outline" onClick={exporterCSV}>
-                  ⬇️ Exporter en CSV
-                </button>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {membres.map((m) => (
-                <div key={m.id} className="card" style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
-                  <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-                    {m.photo_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={m.photo_url}
-                        alt={`${m.prenom} ${m.nom}`}
-                        style={{ width: 52, height: 52, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
-                      />
-                    ) : (
-                      <div
-                        style={{
-                          width: 52,
-                          height: 52,
-                          borderRadius: "50%",
-                          background: "var(--blue-light)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontWeight: 700,
-                          color: "var(--navy)",
-                          flexShrink: 0,
-                        }}
-                      >
-                        {m.prenom[0]}
-                        {m.nom[0]}
-                      </div>
-                    )}
-                    <div>
-                      <p style={{ fontWeight: 600, margin: 0 }}>
-                        {m.prenom} {m.nom}
-                      </p>
-                      <p style={{ color: "#335A98", margin: 0 }}>
-                        {m.classe} · {m.annee_scolaire}
-                      </p>
-                      <p style={{ color: "#335A98", margin: 0 }}>
-                        📞 {m.telephone} · ✉️ {m.email}
-                      </p>
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <p style={{ fontFamily: "monospace", color: "var(--electric)", fontWeight: 600, margin: 0 }}>
-                      {m.numero_membre}
-                    </p>
-                    <button
-                      className="btn btn-sky"
-                      onClick={() => copierMessage(m)}
-                    >
-                      {copie === m.id ? "✅ Copié !" : "📋 Copier le message"}
-                    </button>
-                    <button
-                      className="btn btn-outline"
-                      disabled={enCours === m.id}
-                      onClick={() => envoyerLienActivation(m)}
-                    >
-                      {enCours === m.id ? "Envoi..." : "✉️ Renvoyer le lien"}
-                    </button>
-                    <button
-                      className="btn btn-outline"
-                      disabled={enCours === m.id}
-                      onClick={() => supprimerMembre(m.id, `${m.prenom} ${m.nom}`)}
-                    >
-                      🗑️ Supprimer
-                    </button>
-                  </div>
-                </div>
-              ))}
-              </div>
-            </>
-          )}
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

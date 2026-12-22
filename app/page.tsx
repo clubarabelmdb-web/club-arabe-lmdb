@@ -24,58 +24,63 @@ export default async function Accueil() {
 
   return (
     <main>
-      <section className="home-hero">
+      <section className="relative overflow-hidden bg-[linear-gradient(115deg,#FFFFFF_0%,#FFFFFF_62%,#C3E6F9_100%)]">
         <GeometricPattern
           color="#C3E6F9"
           opacity={0.1}
-          className="hero-pattern"
+          className="pointer-events-none absolute right-0 top-0 h-full w-[55%]"
         />
-        <div className="container hero-grid home-hero-inner">
-          <div className="home-hero-copy">
-            <p className="eyebrow-line">
+        <div className="relative z-10 mx-auto grid max-w-[1180px] items-center gap-10 px-7 py-16 md:min-h-[590px] md:grid-cols-[1.05fr_0.95fr] md:py-20 lg:gap-16">
+          <div className="animate-[fade-in-up_0.7s_ease-out_both]">
+            <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-electric before:h-0.5 before:w-6 before:bg-skyclub before:content-['']">
               Lycée Maba Diakhou Ba
             </p>
-            <h1>
+            <h1 className="mb-6 max-w-[12ch] text-[clamp(2.65rem,8vw,4.65rem)] leading-[1.04] tracking-[-0.045em] text-navyclub">
               Le Club Arabe : langue, culture et savoir partagés
             </h1>
-            <p>
+            <p className="mb-7 max-w-[48ch] text-[1.05rem] text-navyclub/80">
               Un espace dédié à la langue arabe, à la culture, à l'apprentissage,
               au partage et aux activités éducatives et culturelles.
             </p>
-            <div className="home-hero-actions">
-              <Link href="/inscription" className="btn btn-sky">
+            <div className="flex flex-wrap gap-3">
+              <Link href="/inscription" className="inline-flex min-h-12 items-center justify-center rounded-full bg-skyclub px-6 py-3 text-[0.94rem] font-semibold text-navyclub shadow-soft transition hover:-translate-y-0.5 hover:bg-blueclubLight">
                 S'inscrire au club
               </Link>
-              <Link href="/a-propos" className="btn home-hero-secondary">
+              <Link href="/a-propos" className="inline-flex min-h-12 items-center justify-center rounded-full border border-navyclub/25 px-6 py-3 text-[0.94rem] font-semibold text-navyclub transition hover:-translate-y-0.5 hover:border-electric hover:bg-blueclubLight/55">
                 Découvrir le club
               </Link>
-              <Link href="/aide" className="btn home-hero-secondary">
+              <Link href="/aide" className="inline-flex min-h-12 items-center justify-center rounded-full border border-navyclub/25 px-6 py-3 text-[0.94rem] font-semibold text-navyclub transition hover:-translate-y-0.5 hover:border-electric hover:bg-blueclubLight/55">
                 Besoin d’aide ?
               </Link>
             </div>
           </div>
-          <div className="home-hero-art" aria-hidden="true">
-            <div className="home-hero-seal">
+          <div className="relative grid min-h-[270px] place-items-center animate-[fade-in-up_0.7s_ease-out_both] md:min-h-[390px]" aria-hidden="true">
+            <div className="relative grid aspect-square w-[235px] place-items-center rounded-full border border-electric/35 bg-[radial-gradient(circle,rgba(0,191,253,0.10)_0_45%,transparent_46%),repeating-conic-gradient(from_0deg,rgba(0,127,255,0.14)_0_1deg,transparent_1deg_15deg)] shadow-[0_0_0_18px_rgba(0,127,255,0.035),0_0_0_42px_rgba(0,127,255,0.025)] md:w-[330px]">
+              <div className="absolute inset-5 rounded-full border border-electric/30" />
+              <div className="absolute inset-10 rounded-full border border-dashed border-electric/30" />
               <Image
                 src="/images/logo.png"
                 alt=""
                 width={142}
                 height={142}
                 priority
+                className="z-10 h-[112px] w-[112px] rounded-full border-[5px] border-white object-cover shadow-[0_12px_42px_rgba(0,49,133,0.18)] md:h-[142px] md:w-[142px]"
               />
             </div>
-            <span className="home-hero-arabic">العربية</span>
+            <span className="absolute bottom-[8%] right-[4%] font-display text-[clamp(2rem,5vw,3.5rem)] leading-none text-electric -rotate-[8deg]">العربية</span>
           </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <p className="eyebrow-line">Ce que propose le club</p>
-          <h2 style={{ maxWidth: "30ch" }}>
+      <section className="py-16 md:py-20 lg:py-[88px]">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-electric before:h-0.5 before:w-6 before:bg-skyclub before:content-['']">
+            Ce que propose le club
+          </p>
+          <h2 className="max-w-[30ch]">
             Apprendre, débattre et célébrer la culture arabe ensemble
           </h2>
-          <div className="grid-3" style={{ marginTop: 36 }}>
+          <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 titre: "Apprentissage de l'arabe",
@@ -90,8 +95,8 @@ export default async function Accueil() {
                 texte: "Événements et activités éducatives tout au long de l'année scolaire.",
               },
             ].map((item, index) => (
-              <div key={item.titre} className="card feature-card">
-                <span className="feature-number">0{index + 1}</span>
+              <div key={item.titre} className="min-h-[225px] rounded-2xl border border-blueclubLight bg-white p-7 shadow-soft transition duration-200 hover:-translate-y-1 hover:border-skyclub/70 hover:shadow-hover">
+                <span className="mb-6 inline-block text-xs font-bold tracking-[0.13em] text-skyclub">0{index + 1}</span>
                 <h3>{item.titre}</h3>
                 <p>{item.texte}</p>
               </div>
@@ -100,28 +105,31 @@ export default async function Accueil() {
         </div>
       </section>
 
-      <hr className="divider" />
-      <section className="section">
-        <div className="container">
-          <div className="news-heading">
+      <hr className="h-px border-0 bg-blueclubLight" />
+
+      <section className="py-16 md:py-20 lg:py-[88px]">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow-line">Dernières nouvelles</p>
-              <h2>Actualités du club</h2>
+              <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-electric before:h-0.5 before:w-6 before:bg-skyclub before:content-['']">
+                Dernières nouvelles
+              </p>
+              <h2 className="mb-0">Actualités du club</h2>
             </div>
-            <Link href="/actualites" className="news-more">
-              Toutes les actualités <span aria-hidden="true">→</span>
+            <Link href="/actualites" className="inline-flex items-center gap-2 pb-2 text-[0.9rem] font-semibold text-electric no-underline">
+              Toutes les actualités <span aria-hidden="true" className="text-lg transition hover:translate-x-1">→</span>
             </Link>
           </div>
 
           {actualites.length === 0 ? (
-            <p style={{ color: "var(--ink-muted)", marginTop: 24 }}>
+            <p className="mt-6 text-[#335A98]">
               Aucune actualité publiée pour le moment. Revenez bientôt !
             </p>
           ) : (
-            <div className="grid-3" style={{ marginTop: 32 }}>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {actualites.map((a: any, i: number) => (
-                <article key={i} className="card news-card">
-                  <p className="news-date">
+                <article key={i} className="min-h-[210px] rounded-2xl border border-blueclubLight bg-white p-7 shadow-soft transition duration-200 hover:-translate-y-1 hover:border-skyclub/70 hover:shadow-hover">
+                  <p className="mb-4 text-xs uppercase tracking-[0.04em] text-[#335A98]">
                     {a.publie_le
                       ? new Date(a.publie_le).toLocaleDateString("fr-FR", {
                           day: "numeric",
@@ -139,15 +147,17 @@ export default async function Accueil() {
         </div>
       </section>
 
-      <section className="section home-cta">
-        <div className="container">
-          <p className="eyebrow-line" style={{ justifyContent: "center" }}>Fais partie de l'aventure</p>
+      <section className="relative overflow-hidden bg-blueclubLight py-16 text-center md:py-20">
+        <div className="mx-auto max-w-[1180px] px-7">
+          <p className="mb-3 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-electric before:h-0.5 before:w-6 before:bg-skyclub before:content-['']">
+            Fais partie de l'aventure
+          </p>
           <h2>Envie de rejoindre le Club Arabe ?</h2>
-          <p>
+          <p className="mx-auto mb-6 max-w-[56ch] text-[#335A98]">
             L'inscription ne prend que quelques minutes. Ta demande sera examinée
             par l'administration du club avant validation.
           </p>
-          <Link href="/inscription" className="btn btn-primary">
+          <Link href="/inscription" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-electric px-6 py-3 text-[0.94rem] font-semibold text-white shadow-[0_7px_18px_rgba(0,127,255,0.18)] transition hover:-translate-y-0.5 hover:bg-navyclub">
             Rejoindre le club <span aria-hidden="true">→</span>
           </Link>
         </div>

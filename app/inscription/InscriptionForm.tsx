@@ -69,14 +69,15 @@ export default function InscriptionForm() {
 
   if (statut === "envoye" || statut === "envoye_sans_email") {
     return (
-      <div className="card" style={{ borderColor: "var(--electric)", background: "var(--blue-light)" }}>
-        <h2 style={{ color: "var(--navy)", fontSize: "1.3rem" }}>
+      <div className="rounded-2xl border border-electric/20 bg-blueclubLight/50 p-7">
+        <div className="mb-5 grid h-12 w-12 place-items-center rounded-full bg-electric text-xl text-white">✓</div>
+        <h2 className="text-[1.3rem] text-navyclub">
           {statut === "envoye" ? "Demande envoyée !" : "Demande enregistrée"}
         </h2>
-        <p style={{ color: "#335A98" }}>
+        <p className="text-[#335A98]">
           Ta demande d’inscription est en attente de validation par l’administration du club.
         </p>
-        <p style={{ color: "#335A98", marginBottom: 0 }}>
+        <p className="mb-0 text-[#335A98]">
           {statut === "envoye"
             ? "Un e-mail de confirmation vient de t’être envoyé."
             : "L’e-mail de confirmation n’a pas pu être envoyé. Le club pourra quand même traiter ta demande ; contacte le bureau si tu as besoin d’aide."}
@@ -86,26 +87,26 @@ export default function InscriptionForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="grid-2">
-        <div className="field">
-          <label htmlFor="prenom">Prénom</label>
-          <input id="prenom" name="prenom" required />
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <label htmlFor="prenom" className="mb-2 block text-sm font-semibold text-navyclub">Prénom</label>
+          <input id="prenom" name="prenom" required className="h-[52px] w-full rounded-xl border border-blueclubLight px-4 text-navyclub outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/10" />
         </div>
-        <div className="field">
-          <label htmlFor="nom">Nom</label>
-          <input id="nom" name="nom" required />
+        <div>
+          <label htmlFor="nom" className="mb-2 block text-sm font-semibold text-navyclub">Nom</label>
+          <input id="nom" name="nom" required className="h-[52px] w-full rounded-xl border border-blueclubLight px-4 text-navyclub outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/10" />
         </div>
       </div>
 
-      <div className="grid-2">
-        <div className="field">
-          <label htmlFor="classe">Classe</label>
-          <input id="classe" name="classe" placeholder="ex : Terminale S2" required />
+      <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <label htmlFor="classe" className="mb-2 block text-sm font-semibold text-navyclub">Classe</label>
+          <input id="classe" name="classe" placeholder="ex : Terminale S2" required className="h-[52px] w-full rounded-xl border border-blueclubLight px-4 text-navyclub outline-none transition placeholder:text-[#335A98]/50 focus:border-electric focus:ring-4 focus:ring-electric/10" />
         </div>
-        <div className="field">
-          <label htmlFor="annee_scolaire">Année scolaire</label>
-          <select id="annee_scolaire" name="annee_scolaire" required defaultValue="">
+        <div>
+          <label htmlFor="annee_scolaire" className="mb-2 block text-sm font-semibold text-navyclub">Année scolaire</label>
+          <select id="annee_scolaire" name="annee_scolaire" required defaultValue="" className="h-[52px] w-full rounded-xl border border-blueclubLight bg-white px-4 text-navyclub outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/10">
             <option value="" disabled>
               Choisir...
             </option>
@@ -118,27 +119,27 @@ export default function InscriptionForm() {
         </div>
       </div>
 
-      <div className="grid-2">
-        <div className="field">
-          <label htmlFor="telephone">Numéro de téléphone</label>
-          <input id="telephone" name="telephone" type="tel" required />
+      <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <label htmlFor="telephone" className="mb-2 block text-sm font-semibold text-navyclub">Numéro de téléphone</label>
+          <input id="telephone" name="telephone" type="tel" required className="h-[52px] w-full rounded-xl border border-blueclubLight px-4 text-navyclub outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/10" />
         </div>
-        <div className="field">
-          <label htmlFor="email">Adresse e-mail</label>
-          <input id="email" name="email" type="email" required />
+        <div>
+          <label htmlFor="email" className="mb-2 block text-sm font-semibold text-navyclub">Adresse e-mail</label>
+          <input id="email" name="email" type="email" required className="h-[52px] w-full rounded-xl border border-blueclubLight px-4 text-navyclub outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/10" />
         </div>
       </div>
 
-      <div className="field">
-        <label htmlFor="photo">Photo de profil (facultatif)</label>
-        <input id="photo" name="photo" type="file" accept="image/*" />
+      <div>
+        <label htmlFor="photo" className="mb-2 block text-sm font-semibold text-navyclub">Photo de profil (facultatif)</label>
+        <input id="photo" name="photo" type="file" accept="image/*" className="block w-full rounded-xl border border-dashed border-blueclubLight px-4 py-3 text-sm text-[#335A98] file:mr-4 file:rounded-lg file:border-0 file:bg-blueclubLight file:px-4 file:py-2 file:font-semibold file:text-navyclub" />
       </div>
 
       {statut === "erreur" && (
-        <p style={{ color: "#007FFF", marginBottom: 16 }}>{erreur}</p>
+        <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{erreur}</p>
       )}
 
-      <button type="submit" className="btn btn-primary" disabled={statut === "envoi"}>
+      <button type="submit" className="flex h-[52px] w-full items-center justify-center rounded-xl bg-electric px-6 text-sm font-bold text-white shadow-[0_12px_30px_rgba(0,127,255,0.18)] transition hover:-translate-y-0.5 hover:bg-navyclub disabled:opacity-60" disabled={statut === "envoi"}>
         {statut === "envoi" ? "Envoi en cours..." : "Envoyer ma demande"}
       </button>
     </form>

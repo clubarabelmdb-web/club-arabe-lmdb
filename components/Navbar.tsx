@@ -27,7 +27,6 @@ export default function Navbar() {
 
   useEffect(() => {
     verifierConnexion();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function verifierConnexion() {
@@ -41,36 +40,27 @@ export default function Navbar() {
     if (m) setMembre(m);
   }
 
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/membre")) {
+    return null;
+  }
+
   function AvatarMembre() {
     return (
       <Link
         href="/membre/profil"
         onClick={() => setMenuOuvert(false)}
         title="Mon profil"
-        style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none" }}
+        className="flex items-center gap-2 no-underline"
       >
         {membre?.photo_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={membre.photo_url}
             alt={membre.prenom}
-            style={{ width: 36, height: 36, borderRadius: "50%", objectFit: "cover" }}
+            className="h-9 w-9 rounded-full object-cover"
           />
         ) : (
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: "50%",
-              background: "var(--electric)",
-              color: "#FFFFFF",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 700,
-              fontSize: "0.9rem",
-            }}
-          >
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-electric text-[0.9rem] font-bold text-white">
             {membre?.prenom?.[0]}
           </div>
         )}
@@ -79,12 +69,12 @@ export default function Navbar() {
   }
 
   return (
-    <header className="navbar">
-      <div className="container navbar-inner">
+    <header className="sticky top-0 z-20 border-b border-blueclubLight/85 bg-white/95 backdrop-blur-lg">
+      <div className="mx-auto flex min-h-[82px] max-w-[1180px] items-center justify-between gap-6 px-7">
         <Link
           href="/"
           onClick={() => setMenuOuvert(false)}
-          className="navbar-brand"
+          className="flex shrink-0 items-center gap-3 font-display text-[1.12rem] font-bold leading-tight text-navyclub no-underline"
         >
           <Image
             src="/images/logo.png"
@@ -92,36 +82,43 @@ export default function Navbar() {
             width={48}
             height={48}
             priority
+            className="h-12 w-12 rounded-full border border-skyclub/40 object-cover"
           />
-          <span>Club Arabe <span>· LMDB</span></span>
+          <span className="text-navyclub">
+            Club Arabe <span className="text-skyclub">· LMDB</span>
+          </span>
         </Link>
 
-        <nav className="navbar-desktop-links" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-3 xl:flex" aria-label="Navigation principale">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`navbar-link${pathname === l.href ? " navbar-link-active" : ""}`}
+              className={`relative whitespace-nowrap px-0 py-2.5 text-[0.88rem] font-medium no-underline transition ${
+                pathname === l.href
+                  ? "text-electric after:absolute after:bottom-[3px] after:left-0 after:right-0 after:h-0.5 after:bg-skyclub"
+                  : "text-[#335A98] hover:text-electric"
+              }`}
               aria-current={pathname === l.href ? "page" : undefined}
             >
               {l.label}
             </Link>
           ))}
-          <Link href="/inscription" className="btn btn-primary" style={{ padding: "10px 20px" }}>
+          <Link href="/inscription" className="inline-flex min-h-11 items-center justify-center rounded-full bg-electric px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-navyclub">
             S'inscrire
           </Link>
           {membre ? (
             <AvatarMembre />
           ) : (
-            <Link href="/membre" className="btn btn-outline" style={{ padding: "10px 18px" }}>
+            <Link href="/membre" className="inline-flex min-h-11 items-center justify-center rounded-full border border-navyclub/20 px-[18px] py-2.5 text-sm font-semibold text-navyclub transition hover:border-electric hover:bg-electric hover:text-white">
               Se connecter
             </Link>
           )}
         </nav>
 
-        {/* Bouton hamburger (mobile uniquement) */}
         <button
-          className="navbar-toggle"
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-full border border-blueclubLight bg-white text-navyclub xl:hidden"
           onClick={() => setMenuOuvert(!menuOuvert)}
           aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={menuOuvert}
@@ -134,7 +131,7 @@ export default function Navbar() {
       {menuOuvert && (
         <nav
           id="navigation-mobile"
-          className="navbar-mobile-menu"
+          className="flex flex-col gap-1 border-t border-blueclubLight bg-white px-7 pb-6 pt-2.5 xl:hidden"
           aria-label="Navigation mobile"
         >
           {links.map((l) => (
@@ -143,6 +140,7 @@ export default function Navbar() {
               href={l.href}
               onClick={() => setMenuOuvert(false)}
               aria-current={pathname === l.href ? "page" : undefined}
+              className="border-b border-blueclubLight py-3 text-navyclub no-underline"
             >
               {l.label}
             </Link>
@@ -150,21 +148,19 @@ export default function Navbar() {
           <Link
             href="/inscription"
             onClick={() => setMenuOuvert(false)}
-            className="btn btn-primary"
-            style={{ marginTop: 16 }}
+            className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-electric px-6 py-3 font-semibold text-white"
           >
             S'inscrire
           </Link>
           {membre ? (
-            <div style={{ marginTop: 12 }}>
+            <div className="mt-3">
               <AvatarMembre />
             </div>
           ) : (
             <Link
               href="/membre"
               onClick={() => setMenuOuvert(false)}
-              className="btn btn-outline"
-              style={{ marginTop: 8 }}
+              className="mt-2 inline-flex min-h-12 items-center justify-center rounded-full border border-navyclub/20 px-6 py-3 font-semibold text-navyclub"
             >
               Se connecter
             </Link>
