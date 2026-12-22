@@ -260,7 +260,7 @@ export default function Dashboard() {
       </aside>
 
       <div className="lg:col-start-2">
-        <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-[#dfe7f1] bg-white/90 px-5 backdrop-blur-xl sm:px-8">
+        <header className="sticky top-14 z-20 flex h-[72px] items-center justify-between border-b border-[#dfe7f1] bg-white/90 px-5 backdrop-blur-xl sm:px-8 lg:top-0">
           <div>
             <p className="mb-0 text-xs font-bold uppercase tracking-[0.14em] text-[#7790af]">Espace administrateur</p>
             <h1 className="mb-0 font-display text-xl text-navyclub sm:text-2xl">Tableau de bord</h1>

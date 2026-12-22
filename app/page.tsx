@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import GeometricPattern from "@/components/GeometricPattern";
+import ArabicLetterStream from "@/components/ArabicLetterStream";
 import { createClient } from "@/lib/supabaseClient";
 
 export const revalidate = 60;
@@ -25,23 +26,7 @@ export default async function Accueil() {
   return (
     <main>
       <section className="relative overflow-hidden bg-[linear-gradient(115deg,#FFFFFF_0%,#FFFFFF_62%,#C3E6F9_100%)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 select-none overflow-hidden"
-        >
-          <span className="motion-safe:animate-glyph-float absolute left-[7%] top-[12%] font-display text-6xl text-electric/[0.07] motion-reduce:animate-none">ا</span>
-          <span className="motion-safe:animate-glyph-drift absolute left-[42%] top-[8%] font-display text-7xl text-skyclub/[0.10] [animation-delay:-4s] motion-reduce:animate-none">ب</span>
-          <span className="motion-safe:animate-glyph-float absolute left-[55%] top-[62%] font-display text-8xl text-electric/[0.08] [animation-delay:-2s] motion-reduce:animate-none">ت</span>
-          <span className="motion-safe:animate-glyph-drift absolute left-[76%] top-[15%] font-display text-6xl text-navyclub/[0.06] [animation-delay:-7s] motion-reduce:animate-none">ث</span>
-          <span className="motion-safe:animate-glyph-float absolute left-[88%] top-[48%] font-display text-8xl text-skyclub/[0.12] [animation-delay:-5s] motion-reduce:animate-none">ج</span>
-          <span className="motion-safe:animate-glyph-drift absolute left-[20%] top-[70%] font-display text-7xl text-electric/[0.07] [animation-delay:-8s] motion-reduce:animate-none">ح</span>
-          <span className="motion-safe:animate-glyph-float absolute left-[65%] top-[82%] font-display text-6xl text-navyclub/[0.06] [animation-delay:-6s] motion-reduce:animate-none">خ</span>
-          <span className="motion-safe:animate-glyph-drift absolute left-[94%] top-[8%] font-display text-7xl text-electric/[0.08] [animation-delay:-3s] motion-reduce:animate-none">د</span>
-          <span className="motion-safe:animate-glyph-float absolute left-[34%] top-[40%] font-display text-5xl text-skyclub/[0.08] [animation-delay:-1s] motion-reduce:animate-none">ر</span>
-          <span className="motion-safe:animate-glyph-drift absolute left-[5%] top-[48%] font-display text-7xl text-navyclub/[0.05] [animation-delay:-9s] motion-reduce:animate-none">س</span>
-          <span className="motion-safe:animate-glyph-float absolute left-[82%] top-[72%] font-display text-6xl text-electric/[0.07] [animation-delay:-4s] motion-reduce:animate-none">ش</span>
-          <span className="motion-safe:animate-glyph-drift absolute left-[48%] top-[88%] font-display text-5xl text-skyclub/[0.10] [animation-delay:-6s] motion-reduce:animate-none">ع</span>
-        </div>
+        <ArabicLetterStream />
         <GeometricPattern
           color="#C3E6F9"
           opacity={0.1}

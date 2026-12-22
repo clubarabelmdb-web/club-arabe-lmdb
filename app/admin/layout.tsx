@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdminMobileNav from "@/components/AdminMobileNav";
 
 export const metadata: Metadata = {
   robots: {
@@ -12,5 +13,10 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <AdminMobileNav />
+      {children}
+    </>
+  );
 }

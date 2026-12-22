@@ -70,11 +70,11 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-blueclubLight/85 bg-white/95 backdrop-blur-lg">
-      <div className="mx-auto flex min-h-[82px] max-w-[1180px] items-center justify-between gap-6 px-7">
+      <div className="mx-auto flex min-h-[72px] max-w-[1180px] items-center justify-between gap-3 px-4 sm:min-h-[82px] sm:gap-6 sm:px-7">
         <Link
           href="/"
           onClick={() => setMenuOuvert(false)}
-          className="flex shrink-0 items-center gap-3 font-display text-[1.12rem] font-bold leading-tight text-navyclub no-underline"
+          className="flex shrink-0 items-center gap-2 font-display text-sm font-bold leading-tight text-navyclub no-underline sm:gap-3 sm:text-[1.12rem]"
         >
           <Image
             src="/images/logo.png"
@@ -82,7 +82,7 @@ export default function Navbar() {
             width={48}
             height={48}
             priority
-            className="h-12 w-12 rounded-full border border-skyclub/40 object-cover"
+            className="h-10 w-10 rounded-full border border-skyclub/40 object-cover sm:h-12 sm:w-12"
           />
           <span className="text-navyclub">
             Club Arabe <span className="text-skyclub">· LMDB</span>

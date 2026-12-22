@@ -23,18 +23,14 @@ const config: Config = {
         hover: "0 20px 44px rgba(0, 49, 133, 0.16)",
       },
       keyframes: {
-        "glyph-float": {
-          "0%, 100%": { transform: "translate3d(0, 0, 0) rotate(-8deg)" },
-          "50%": { transform: "translate3d(0, -22px, 0) rotate(8deg)" },
-        },
-        "glyph-drift": {
-          "0%, 100%": { transform: "translate3d(0, 0, 0) rotate(7deg)" },
-          "50%": { transform: "translate3d(12px, -16px, 0) rotate(-7deg)" },
+        "arabic-flow": {
+          to: { transform: "translateY(-50%)" },
         },
       },
       animation: {
-        "glyph-float": "glyph-float 9s ease-in-out infinite",
-        "glyph-drift": "glyph-drift 12s ease-in-out infinite",
+        "arabic-flow-slow": "arabic-flow 32s linear infinite",
+        "arabic-flow-medium": "arabic-flow 25s linear infinite",
+        "arabic-flow-fast": "arabic-flow 19s linear infinite",
       },
     },
   },
