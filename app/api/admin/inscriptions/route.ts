@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
 
   const { data, error } = await contexte.supabaseAdmin.rpc("valider_inscription", {
     inscription_id_param: inscriptionId,
+    administrateur_user_id_param: contexte.userId,
   });
   if (error) {
     console.error("Impossible de valider la demande d’inscription :", error);

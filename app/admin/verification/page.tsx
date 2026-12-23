@@ -6,9 +6,11 @@ import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import type { Html5QrcodeScanner as Html5QrcodeScannerInstance } from "html5-qrcode";
 import { createClient } from "@/lib/supabaseClient";
+import { libellesStatutCarte, obtenirStatutCarte } from "@/lib/memberCards";
 
 type Membre = {
   numero_membre: string;
+  verification_token: string;
   prenom: string;
   nom: string;
   classe: string;
@@ -100,19 +102,28 @@ export default function VerificationCarte() {
   }, [scannerActif]);
 
   async function verifierCarteParNumero(valeur: string) {
-    const numeroNormalise = valeur.trim().toUpperCase();
-    if (!numeroNormalise) return;
+    const valeurNormalisee = valeur.trim();
+    if (!valeurNormalisee) return;
 
     setRecherche(true);
     setResultat(null);
     setErreurRecherche(null);
 
     try {
-      const { data, error } = await supabase
+      let jeton: string | null = null;
+      try {
+        const url = new URL(valeurNormalisee);
+        jeton = url.pathname.match(/^\/verification-membre\/([0-9a-f-]+)\/?$/i)?.[1] ?? null;
+      } catch {
+        // Saisie manuelle : traiter la valeur comme un numéro de membre.
+      }
+
+      const requete = supabase
         .from("membres")
-        .select("numero_membre, prenom, nom, classe, annee_scolaire, statut, photo_url")
-        .eq("numero_membre", numeroNormalise)
-        .maybeSingle();
+        .select("numero_membre, verification_token, prenom, nom, classe, annee_scolaire, statut, photo_url");
+      const { data, error } = jeton
+        ? await requete.eq("verification_token", jeton).maybeSingle()
+        : await requete.eq("numero_membre", valeurNormalisee.toUpperCase()).maybeSingle();
 
       if (error) throw error;
       setResultat((data as Membre | null) ?? "introuvable");
@@ -127,6 +138,11 @@ export default function VerificationCarte() {
     e.preventDefault();
     void verifierCarteParNumero(numero);
   }
+
+  const statutResultat =
+    resultat && resultat !== "introuvable"
+      ? obtenirStatutCarte(resultat.statut, resultat.annee_scolaire)
+      : null;
 
   if (!pret) {
     return (
@@ -148,7 +164,7 @@ export default function VerificationCarte() {
           </p>
           <h1 style={{ fontSize: "1.9rem" }}>Vérifier une carte de membre</h1>
           <p style={{ color: "#335A98" }}>
-            Scanne le QR code de la carte ou saisis son numéro pour vérifier le statut du membre.
+            Scanne le QR code sécurisé de la carte ou saisis son numéro de membre.
           </p>
 
           <button
@@ -222,19 +238,21 @@ export default function VerificationCarte() {
               className="card"
               style={{
                 marginTop: 24,
-                background: resultat.statut === "actif" ? "var(--navy)" : "#0000FF",
+                background: statutResultat === "actif" ? "var(--navy)" : "#0000FF",
                 color: "var(--white)",
-                borderColor: resultat.statut === "actif" ? "var(--navy)" : "#0000FF",
+                borderColor: statutResultat === "actif" ? "var(--navy)" : "#0000FF",
               }}
             >
               <p
                 style={{
-                  color: resultat.statut === "actif" ? "#C3E6F9" : "#007FFF",
+                  color: statutResultat === "actif" ? "#C3E6F9" : "#007FFF",
                   fontWeight: 700,
                   margin: "0 0 12px",
                 }}
               >
-                {resultat.statut === "actif" ? "✅ CARTE VALIDE — MEMBRE ACTIF" : "⚠️ MEMBRE INACTIF"}
+                {statutResultat === "actif"
+                  ? "✅ CARTE VALIDE — MEMBRE ACTIF"
+                  : `⚠️ CARTE NON VALIDE — ${statutResultat ? libellesStatutCarte[statutResultat].toUpperCase() : ""}`}
               </p>
 
               <div style={{ display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap" }}>
@@ -247,7 +265,10 @@ export default function VerificationCarte() {
                   />
                 ) : null}
                 <div style={{ background: "#fff", padding: 8, display: "inline-block" }}>
-                  <QRCodeSVG value={resultat.numero_membre} size={80} />
+                  <QRCodeSVG
+                    value={`${window.location.origin}/verification-membre/${resultat.verification_token}`}
+                    size={80}
+                  />
                 </div>
                 <div>
                   <p style={{ margin: 0, fontSize: "1.15rem", fontWeight: 700 }}>

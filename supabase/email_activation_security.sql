@@ -2,11 +2,23 @@
 -- Les demandes publiques sont maintenant enregistrées par une route serveur
 -- et seules les routes serveur authentifiées peuvent valider ou refuser.
 drop policy if exists "Inscription publique" on public.inscriptions;
-alter function public.valider_inscription(uuid) set search_path = public;
 
-revoke all on function public.valider_inscription(uuid) from public, anon, authenticated;
+do $$
+begin
+  if to_regprocedure('public.valider_inscription(uuid)') is not null then
+    execute 'alter function public.valider_inscription(uuid) set search_path = public';
+    execute 'revoke all on function public.valider_inscription(uuid) from public, anon, authenticated';
+    execute 'grant execute on function public.valider_inscription(uuid) to service_role';
+  end if;
+  if to_regprocedure('public.valider_inscription(uuid,uuid)') is not null then
+    execute 'alter function public.valider_inscription(uuid,uuid) set search_path = public';
+    execute 'revoke all on function public.valider_inscription(uuid,uuid) from public, anon, authenticated';
+    execute 'grant execute on function public.valider_inscription(uuid,uuid) to service_role';
+  end if;
+end;
+$$;
+
 revoke all on function public.refuser_inscription(uuid) from public, anon, authenticated;
-grant execute on function public.valider_inscription(uuid) to service_role;
 grant execute on function public.refuser_inscription(uuid) to service_role;
 
 create or replace function public.refuser_inscription(inscription_id_param uuid)

@@ -236,7 +236,8 @@ export default function Dashboard() {
         </Link>
         <nav className="space-y-1 text-sm">
           <Link href="/admin/dashboard" className="flex rounded-xl bg-white/10 px-3 py-2.5 font-semibold text-white no-underline">Vue générale</Link>
-          <Link href="/admin/verification" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Cartes membres</Link>
+          <Link href="/admin/cartes" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Cartes membres</Link>
+          <Link href="/admin/verification" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Scanner une carte</Link>
           <Link href="/admin/paiements" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Paiements</Link>
           <Link href="/admin/actualites" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Actualités</Link>
           <Link href="/admin/activites" className="block rounded-xl px-3 py-2.5 text-white/55 no-underline transition hover:bg-white/5 hover:text-white">Activités</Link>

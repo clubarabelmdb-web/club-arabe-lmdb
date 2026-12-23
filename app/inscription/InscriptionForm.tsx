@@ -44,6 +44,7 @@ export default function InscriptionForm() {
           email: formData.get("email"),
           annee_scolaire: formData.get("annee_scolaire"),
           photo_url: photoUrl,
+          photo_public: Boolean(photoUrl) && formData.get("photo_public") === "on",
         }),
       });
       const resultat: unknown = await response.json();
@@ -134,6 +135,18 @@ export default function InscriptionForm() {
         <label htmlFor="photo" className="mb-2 block text-sm font-semibold text-navyclub">Photo de profil (facultatif)</label>
         <input id="photo" name="photo" type="file" accept="image/*" className="block w-full rounded-xl border border-dashed border-blueclubLight px-4 py-3 text-sm text-[#335A98] file:mr-4 file:rounded-lg file:border-0 file:bg-blueclubLight file:px-4 file:py-2 file:font-semibold file:text-navyclub" />
       </div>
+
+      <label className="flex items-start gap-3 text-sm leading-6 text-[#335A98]">
+        <input
+          name="photo_public"
+          type="checkbox"
+          className="mt-1 h-4 w-4 shrink-0 accent-electric"
+        />
+        <span>
+          J’autorise l’affichage de ma photo sur la page publique de vérification de ma carte.
+          Sans cette autorisation, elle reste visible uniquement sur ma carte personnelle.
+        </span>
+      </label>
 
       {statut === "erreur" && (
         <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">{erreur}</p>

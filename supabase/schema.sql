@@ -18,6 +18,7 @@ create table if not exists inscriptions (
   email text not null,
   annee_scolaire text not null,
   photo_url text,
+  photo_public boolean not null default false,
   statut text not null default 'en_attente' check (statut in ('en_attente', 'accepte', 'refuse')),
   cree_le timestamptz not null default now(),
   traite_le timestamptz
@@ -39,8 +40,25 @@ create table if not exists membres (
   email text not null,
   annee_scolaire text not null,
   photo_url text,
-  statut text not null default 'actif' check (statut in ('actif', 'inactif')),
+  photo_public boolean not null default false,
+  verification_token uuid not null unique default gen_random_uuid(),
+  statut text not null default 'actif' check (statut in ('actif', 'suspendu')),
   inscription_id uuid references inscriptions(id),
+  cree_le timestamptz not null default now()
+);
+grant select on public.journal_cartes_membres to authenticated;
+grant all on public.journal_cartes_membres to service_role;
+
+create unique index if not exists membres_inscription_id_uidx
+  on membres (inscription_id)
+  where inscription_id is not null;
+
+create table if not exists journal_cartes_membres (
+  id uuid primary key default gen_random_uuid(),
+  membre_id uuid references membres(id) on delete set null,
+  administrateur_user_id uuid references auth.users(id) on delete set null,
+  action text not null check (action in ('delivree', 'suspendue', 'reactivee')),
+  details jsonb not null default '{}'::jsonb,
   cree_le timestamptz not null default now()
 );
 
@@ -56,20 +74,27 @@ insert into compteur_membres (id, dernier_numero) values (1, 0)
 create or replace function generer_numero_membre()
 returns text
 language plpgsql
+security definer
+set search_path = public
 as $$
 declare
-  nouveau_numero int;
+  nouveau_numero integer;
 begin
-  update compteur_membres
-    set dernier_numero = dernier_numero + 1
-    where id = 1
-    returning dernier_numero into nouveau_numero;
+  insert into public.compteur_membres (id, dernier_numero)
+  values (1, 1)
+  on conflict (id) do update
+    set dernier_numero = public.compteur_membres.dernier_numero + 1
+  returning dernier_numero into nouveau_numero;
+
   return 'CA-LMDB-' || lpad(nouveau_numero::text, 4, '0');
 end;
 $$;
 
 -- Fonction : valide une inscription -> crée le membre + numéro + carte
-create or replace function valider_inscription(inscription_id_param uuid)
+create or replace function valider_inscription(
+  inscription_id_param uuid,
+  administrateur_user_id_param uuid
+)
 returns membres
 language plpgsql
 security definer
@@ -79,26 +104,151 @@ declare
   insc inscriptions;
   nouveau_membre membres;
 begin
-  select * into insc from inscriptions where id = inscription_id_param;
+  if not exists (
+    select 1 from public.administrateurs
+    where user_id = administrateur_user_id_param
+  ) then
+    raise exception 'Administrateur invalide';
+  end if;
+
+  select * into insc
+    from public.inscriptions
+    where id = inscription_id_param
+    for update;
 
   if insc is null then
     raise exception 'Inscription introuvable';
+  end if;
+
+  select * into nouveau_membre
+    from public.membres
+    where inscription_id = inscription_id_param
+    for update;
+
+  if found then
+    update public.inscriptions
+      set statut = 'accepte', traite_le = coalesce(traite_le, now())
+      where id = inscription_id_param and statut = 'en_attente';
+    return nouveau_membre;
   end if;
 
   if insc.statut != 'en_attente' then
     raise exception 'Cette inscription a déjà été traitée';
   end if;
 
-  insert into membres (numero_membre, prenom, nom, classe, telephone, email, annee_scolaire, photo_url, inscription_id)
-  values (generer_numero_membre(), insc.prenom, insc.nom, insc.classe, insc.telephone, insc.email, insc.annee_scolaire, insc.photo_url, insc.id)
+  insert into public.membres (
+    numero_membre,
+    prenom,
+    nom,
+    classe,
+    telephone,
+    email,
+    annee_scolaire,
+    photo_url,
+    photo_public,
+    inscription_id
+  )
+  values (
+    public.generer_numero_membre(),
+    insc.prenom,
+    insc.nom,
+    insc.classe,
+    insc.telephone,
+    insc.email,
+    insc.annee_scolaire,
+    insc.photo_url,
+    insc.photo_public,
+    insc.id
+  )
   returning * into nouveau_membre;
 
-  update inscriptions set statut = 'accepte', traite_le = now() where id = inscription_id_param;
+  update public.inscriptions
+    set statut = 'accepte', traite_le = now()
+    where id = inscription_id_param;
 
-  insert into notifications (membre_id, titre, message)
-  values (nouveau_membre.id, 'Inscription validée', 'Félicitations ! Votre inscription au Club Arabe a été validée. Votre numéro de membre est ' || nouveau_membre.numero_membre || '.');
+  insert into public.notifications (membre_id, titre, message)
+  values (
+    nouveau_membre.id,
+    'Inscription validée',
+    'Félicitations ! Votre inscription au Club Arabe a été validée. Votre numéro de membre est '
+      || nouveau_membre.numero_membre || '.'
+  );
+
+  insert into public.journal_cartes_membres (
+    membre_id,
+    administrateur_user_id,
+    action,
+    details
+  )
+  values (
+    nouveau_membre.id,
+    administrateur_user_id_param,
+    'delivree',
+    jsonb_build_object('numero_membre', nouveau_membre.numero_membre)
+  );
 
   return nouveau_membre;
+end;
+$$;
+
+create or replace function public.mettre_a_jour_statut_membre(
+  membre_id_param uuid,
+  statut_param text,
+  administrateur_user_id_param uuid
+)
+returns public.membres
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  membre public.membres;
+  ancien_statut text;
+begin
+  if statut_param not in ('actif', 'suspendu') then
+    raise exception 'Statut de membre invalide';
+  end if;
+
+  if not exists (
+    select 1 from public.administrateurs
+    where user_id = administrateur_user_id_param
+  ) then
+    raise exception 'Administrateur invalide';
+  end if;
+
+  select * into membre
+    from public.membres
+    where id = membre_id_param
+    for update;
+
+  if not found then
+    raise exception 'Membre introuvable';
+  end if;
+
+  ancien_statut := membre.statut;
+  if ancien_statut = statut_param then
+    return membre;
+  end if;
+
+  update public.membres
+    set statut = statut_param
+    where id = membre_id_param
+    returning * into membre;
+
+  insert into public.journal_cartes_membres (
+    membre_id,
+    administrateur_user_id,
+    action,
+    details
+  )
+  values (
+    membre.id,
+    administrateur_user_id_param,
+    case when statut_param = 'suspendu' then 'suspendue' else 'reactivee' end,
+    jsonb_build_object('ancien_statut', ancien_statut, 'nouveau_statut', statut_param)
+  );
+
+  return membre;
 end;
 $$;
 
@@ -120,9 +270,13 @@ end;
 $$;
 
 -- La validation et le refus passent par des routes serveur authentifiées.
-revoke all on function public.valider_inscription(uuid) from public, anon, authenticated;
+revoke all on function public.valider_inscription(uuid, uuid) from public, anon, authenticated;
 revoke all on function public.refuser_inscription(uuid) from public, anon, authenticated;
-grant execute on function public.valider_inscription(uuid) to service_role;
+revoke all on function public.mettre_a_jour_statut_membre(uuid, text, uuid) from public, anon, authenticated;
+revoke all on function public.generer_numero_membre() from public, anon, authenticated;
+grant execute on function public.valider_inscription(uuid, uuid) to service_role;
+grant execute on function public.mettre_a_jour_statut_membre(uuid, text, uuid) to service_role;
+grant execute on function public.generer_numero_membre() to service_role;
 grant execute on function public.refuser_inscription(uuid) to service_role;
 
 -- ------------------------------------------------------------
@@ -255,6 +409,7 @@ alter table messages enable row level security;
 alter table notifications enable row level security;
 alter table membre_fcm_tokens enable row level security;
 alter table messages_contact enable row level security;
+alter table journal_cartes_membres enable row level security;
 
 -- Permet de relancer ce fichier sans erreur si les policies existent déjà.
 drop policy if exists "Inscription publique" on inscriptions;
@@ -275,6 +430,7 @@ drop policy if exists "Admin accès total messages" on messages;
 drop policy if exists "Admin accès total contact" on messages_contact;
 drop policy if exists "Admin voit tous les admins" on administrateurs;
 drop policy if exists "Admin accès total jetons notifications" on membre_fcm_tokens;
+drop policy if exists "Admin consulte le journal des cartes" on journal_cartes_membres;
 
 -- Les demandes d’inscription sont créées par la route serveur; les visiteurs
 -- peuvent toujours envoyer un message depuis le formulaire de contact.
@@ -310,6 +466,8 @@ create policy "Admin accès total contact" on messages_contact for all to authen
   using (public.est_administrateur());
 create policy "Admin voit tous les admins" on administrateurs for select to authenticated
   using (public.est_administrateur());
+create policy "Admin consulte le journal des cartes" on journal_cartes_membres
+  for select to authenticated using (public.est_administrateur());
 create policy "Admin accès total jetons notifications" on membre_fcm_tokens for all to authenticated
   using (public.est_administrateur())
   with check (public.est_administrateur());

@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 
 const amiri = Amiri({
-  subsets: ["latin"],
+  subsets: ["arabic", "latin"],
   weight: ["400", "700"],
   variable: "--font-display",
 });

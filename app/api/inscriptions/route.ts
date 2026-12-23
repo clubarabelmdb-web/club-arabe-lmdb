@@ -43,6 +43,7 @@ export async function POST(request: NextRequest) {
   const telephone = champTexte(donnees.telephone, 40);
   const email = champTexte(donnees.email, 254)?.toLowerCase();
   const anneeScolaire = champTexte(donnees.annee_scolaire, 20);
+  const photoPublic = donnees.photo_public === true;
   const photoUrl =
     donnees.photo_url === null || donnees.photo_url === undefined
       ? null
@@ -56,6 +57,8 @@ export async function POST(request: NextRequest) {
     !email ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     !anneeScolaire ||
+    (donnees.photo_public !== undefined && typeof donnees.photo_public !== "boolean") ||
+    (photoPublic && !photoUrl) ||
     (donnees.photo_url !== null &&
       donnees.photo_url !== undefined &&
       (!photoUrl ||
@@ -129,6 +132,7 @@ export async function POST(request: NextRequest) {
     email,
     annee_scolaire: anneeScolaire,
     photo_url: photoUrl,
+    photo_public: photoPublic,
   });
   if (insertionErreur) {
     console.error("Impossible d’enregistrer la demande d’inscription :", insertionErreur);
