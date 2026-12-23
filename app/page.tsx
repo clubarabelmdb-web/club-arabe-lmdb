@@ -74,6 +74,25 @@ export default async function Accueil() {
         </div>
       </section>
 
+      <section aria-label="Présentation rapide" className="border-y border-blueclubLight bg-white">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-2 px-5 sm:px-7 lg:grid-cols-4">
+          {[
+            ["Langue", "Apprentissage"],
+            ["Culture", "Découverte"],
+            ["Équipe", "Entraide"],
+            ["Événements", "Participation"],
+          ].map(([titre, texte], index) => (
+            <div
+              key={titre}
+              className={`py-5 text-center sm:py-6 ${index % 2 === 0 ? "border-r border-blueclubLight" : ""} ${index < 2 ? "border-b border-blueclubLight lg:border-b-0" : ""} ${index === 1 ? "lg:border-r" : ""} ${index === 2 ? "lg:border-l lg:border-r" : ""}`}
+            >
+              <p className="mb-1 font-display text-lg font-bold text-navyclub">{titre}</p>
+              <p className="mb-0 text-xs font-semibold uppercase tracking-[0.12em] text-electric">{texte}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="py-16 md:py-20 lg:py-[88px]">
         <div className="mx-auto max-w-[1180px] px-7">
           <p className="mb-3 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.15em] text-electric before:h-0.5 before:w-6 before:bg-skyclub before:content-['']">

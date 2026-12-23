@@ -45,8 +45,14 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${amiri.variable} ${workSans.variable}`}>
       <body>
+        <a
+          href="#contenu-principal"
+          className="fixed left-4 top-3 z-[100] -translate-y-24 rounded-full bg-navyclub px-5 py-3 text-sm font-semibold text-white transition focus:translate-y-0"
+        >
+          Aller au contenu
+        </a>
         <Navbar />
-        {children}
+        <div id="contenu-principal">{children}</div>
         <Footer />
       </body>
     </html>

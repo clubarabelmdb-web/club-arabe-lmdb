@@ -69,12 +69,12 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-20 border-b border-blueclubLight/85 bg-white/95 backdrop-blur-lg">
-      <div className="mx-auto flex min-h-[72px] max-w-[1180px] items-center justify-between gap-3 px-4 sm:min-h-[82px] sm:gap-6 sm:px-7">
+    <header className="sticky top-0 z-40 border-b border-blueclubLight/70 bg-white/95 shadow-[0_4px_24px_rgba(0,49,133,0.04)] backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[72px] max-w-[1180px] items-center justify-between gap-4 px-5 sm:min-h-[82px] sm:px-7">
         <Link
           href="/"
           onClick={() => setMenuOuvert(false)}
-          className="flex shrink-0 items-center gap-2 font-display text-sm font-bold leading-tight text-navyclub no-underline sm:gap-3 sm:text-[1.12rem]"
+          className="flex shrink-0 items-center gap-3 font-display text-sm font-bold leading-tight text-navyclub no-underline sm:text-[1.12rem]"
         >
           <Image
             src="/images/logo.png"
@@ -89,15 +89,15 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-3 xl:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-1.5 2xl:flex" aria-label="Navigation principale">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`relative whitespace-nowrap px-0 py-2.5 text-[0.88rem] font-medium no-underline transition ${
+              className={`relative whitespace-nowrap rounded-full px-2.5 py-2.5 text-[0.82rem] font-semibold no-underline transition ${
                 pathname === l.href
-                  ? "text-electric after:absolute after:bottom-[3px] after:left-0 after:right-0 after:h-0.5 after:bg-skyclub"
-                  : "text-[#335A98] hover:text-electric"
+                  ? "bg-blueclubLight/55 text-electric"
+                  : "text-[#335A98] hover:bg-blueclubLight/35 hover:text-electric"
               }`}
               aria-current={pathname === l.href ? "page" : undefined}
             >
@@ -118,7 +118,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full border border-blueclubLight bg-white text-navyclub xl:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full border border-blueclubLight bg-white text-navyclub 2xl:hidden"
           onClick={() => setMenuOuvert(!menuOuvert)}
           aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={menuOuvert}
@@ -131,7 +131,7 @@ export default function Navbar() {
       {menuOuvert && (
         <nav
           id="navigation-mobile"
-          className="flex flex-col gap-1 border-t border-blueclubLight bg-white px-7 pb-6 pt-2.5 xl:hidden"
+          className="mx-auto flex max-h-[calc(100vh-82px)] flex-col gap-1 overflow-y-auto border-t border-blueclubLight bg-white px-5 pb-6 pt-2.5 sm:px-7 2xl:hidden"
           aria-label="Navigation mobile"
         >
           {links.map((l) => (
