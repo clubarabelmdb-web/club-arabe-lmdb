@@ -39,7 +39,7 @@ export default function AssistantPublic() {
       });
       const data: unknown = await response.json();
       if (!data || typeof data !== "object") {
-        throw new Error("Réponse invalide de l’assistante.");
+        throw new Error("Réponse invalide d’Aliou.");
       }
       const result = data as { answer?: unknown; error?: unknown };
       const answer = result.answer;
@@ -61,7 +61,7 @@ export default function AssistantPublic() {
   }
 
   return (
-    <section aria-label="Conversation avec l’assistante publique">
+    <section aria-label="Conversation avec Aliou, assistant IA">
       {messages.length === 0 ? (
         <div className="card" style={{ marginBottom: 16 }}>
           <p style={{ color: "#335A98", margin: "0 0 12px" }}>
@@ -98,11 +98,11 @@ export default function AssistantPublic() {
                 color: message.role === "user" ? "var(--white)" : undefined,
               }}
             >
-              <strong>{message.role === "user" ? "Toi" : "Assistante"}</strong>
+              <strong>{message.role === "user" ? "Toi" : "Aliou · Assistant IA"}</strong>
               <p style={{ margin: "6px 0 0" }}>{message.content}</p>
             </div>
           ))}
-          {envoi && <p role="status">L’assistante prépare une réponse…</p>}
+          {envoi && <p role="status">Aliou prépare une réponse…</p>}
         </div>
       )}
 
@@ -113,9 +113,9 @@ export default function AssistantPublic() {
       )}
 
       <form onSubmit={envoyerQuestion} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <label htmlFor="question-assistante-publique">Ta question</label>
+        <label htmlFor="question-aliou-public">Ta question à Aliou</label>
         <textarea
-          id="question-assistante-publique"
+          id="question-aliou-public"
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           maxLength={800}
@@ -137,7 +137,7 @@ export default function AssistantPublic() {
       </form>
 
       <p style={{ color: "#335A98", fontSize: "0.85rem", marginTop: 16 }}>
-        L’assistante ne peut pas vérifier une inscription ni accéder aux comptes. Pour une aide
+        Aliou ne peut pas vérifier une inscription ni accéder aux comptes. Pour une aide
         personnelle, utilise le formulaire de contact du club.
       </p>
     </section>

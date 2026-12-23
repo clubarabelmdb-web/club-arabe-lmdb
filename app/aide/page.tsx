@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AssistantPublic from "./AssistantPublic";
 
 export const metadata: Metadata = {
-  title: "Aide et assistante IA — Club Arabe LMDB",
+  title: "Aliou, assistant IA — Club Arabe LMDB",
   description:
     "Pose tes questions sur l’inscription, la création de compte, la connexion et les activités du Club Arabe.",
 };
@@ -12,11 +12,11 @@ export default function AidePage() {
     <main>
       <section className="section">
         <div className="container" style={{ maxWidth: 780 }}>
-          <p className="eyebrow-line">Centre d’aide</p>
-          <h1 style={{ fontSize: "2rem" }}>Une question sur le Club Arabe ?</h1>
+          <p className="eyebrow-line">Assistant IA du club</p>
+          <h1 style={{ fontSize: "2rem" }}>Aliou est là pour t’aider</h1>
           <p style={{ color: "#335A98", maxWidth: 650 }}>
-            L’assistante peut t’expliquer comment rejoindre le club, créer ton compte membre,
-            te connecter et trouver les informations utiles.
+            Aliou est un assistant IA. Il peut t’expliquer comment rejoindre le club, créer ton compte
+            membre, te connecter et trouver les informations utiles.
           </p>
           <div
             className="card"

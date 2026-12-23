@@ -11,7 +11,7 @@ const links = [
   { href: "/a-propos", label: "À propos" },
   { href: "/actualites", label: "Actualités" },
   { href: "/activites", label: "Activités" },
-  { href: "/aide", label: "Aide IA" },
+  { href: "/aide", label: "Aliou" },
   { href: "/galerie", label: "Galerie" },
   { href: "/cotisation", label: "Cotisation" },
   { href: "/contact", label: "Contact" },

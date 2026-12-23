@@ -27,7 +27,7 @@ export default function Footer() {
             <Link className="w-fit text-[0.94rem] text-navyclub/80 no-underline transition hover:text-electric" href="/a-propos">À propos</Link>
             <Link className="w-fit text-[0.94rem] text-navyclub/80 no-underline transition hover:text-electric" href="/actualites">Actualités</Link>
             <Link className="w-fit text-[0.94rem] text-navyclub/80 no-underline transition hover:text-electric" href="/activites">Activités</Link>
-            <Link className="w-fit text-[0.94rem] text-navyclub/80 no-underline transition hover:text-electric" href="/aide">Aide IA</Link>
+            <Link className="w-fit text-[0.94rem] text-navyclub/80 no-underline transition hover:text-electric" href="/aide">Aliou, assistant IA</Link>
             <Link className="w-fit text-[0.94rem] text-navyclub/80 no-underline transition hover:text-electric" href="/inscription">Rejoindre le club</Link>
           </nav>
         </div>

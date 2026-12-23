@@ -52,7 +52,7 @@ export default async function Accueil() {
                 Découvrir le club
               </Link>
               <Link href="/aide" className="inline-flex min-h-12 items-center justify-center rounded-full border border-navyclub/25 px-6 py-3 text-[0.94rem] font-semibold text-navyclub transition hover:-translate-y-0.5 hover:border-electric hover:bg-blueclubLight/55">
-                Besoin d’aide ?
+                Parler avec Aliou
               </Link>
             </div>
           </div>
