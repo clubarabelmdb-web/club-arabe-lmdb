@@ -42,6 +42,10 @@ export default function GaleriAdmin() {
   const [uploadEnCours, setUploadEnCours] = useState<string | null>(null);
   const [photoSelectionnee, setPhotoSelectionnee] = useState<Photo | null>(null);
   const [imagesEnErreur, setImagesEnErreur] = useState<Set<string>>(new Set());
+  const [albumModifie, setAlbumModifie] = useState<string | null>(null);
+  const [titreModifie, setTitreModifie] = useState("");
+  const [descriptionModifiee, setDescriptionModifiee] = useState("");
+  const [modificationEnCours, setModificationEnCours] = useState(false);
 
   useEffect(() => {
     verifierAccesEtCharger();
@@ -115,6 +119,41 @@ export default function GaleriAdmin() {
     setNouvelleDescription("");
     await chargerAlbums();
     setCreation(false);
+  }
+
+  function commencerModification(album: Album) {
+    setAlbumModifie(album.id);
+    setTitreModifie(album.titre);
+    setDescriptionModifiee(album.description ?? "");
+  }
+
+  function annulerModification() {
+    setAlbumModifie(null);
+    setTitreModifie("");
+    setDescriptionModifiee("");
+  }
+
+  async function enregistrerModification(e: React.FormEvent, albumId: string) {
+    e.preventDefault();
+    if (!titreModifie.trim()) return;
+    setModificationEnCours(true);
+
+    const { error } = await supabase
+      .from("albums")
+      .update({
+        titre: titreModifie.trim(),
+        description: descriptionModifiee.trim() || null,
+      })
+      .eq("id", albumId);
+
+    setModificationEnCours(false);
+    if (error) {
+      alert("Erreur lors de la modification : " + error.message);
+      return;
+    }
+
+    annulerModification();
+    await chargerAlbums();
   }
 
   async function supprimerAlbum(id: string, titre: string) {
@@ -263,6 +302,16 @@ export default function GaleriAdmin() {
                       <button
                         type="button"
                         className="btn btn-outline"
+                        onClick={() => {
+                          if (albumModifie === album.id) annulerModification();
+                          else commencerModification(album);
+                        }}
+                      >
+                        {albumModifie === album.id ? "Annuler" : "Modifier"}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline"
                         onClick={() => setAlbumOuvert(albumOuvert === album.id ? null : album.id)}
                       >
                         {albumOuvert === album.id ? "Fermer" : "Voir les photos"}
@@ -276,6 +325,43 @@ export default function GaleriAdmin() {
                       </button>
                     </div>
                   </div>
+
+                  {albumModifie === album.id && (
+                    <form
+                      onSubmit={(event) => enregistrerModification(event, album.id)}
+                      className="card"
+                      style={{ marginTop: 20, border: "1px solid var(--line)", boxShadow: "none" }}
+                    >
+                      <h3 style={{ fontSize: "1rem", marginBottom: 16 }}>Modifier l'album</h3>
+                      <div className="grid-2">
+                        <div className="field">
+                          <label htmlFor={`titre-${album.id}`}>Titre de l'album</label>
+                          <input
+                            id={`titre-${album.id}`}
+                            value={titreModifie}
+                            onChange={(event) => setTitreModifie(event.target.value)}
+                            required
+                          />
+                        </div>
+                        <div className="field">
+                          <label htmlFor={`description-${album.id}`}>Description (facultatif)</label>
+                          <input
+                            id={`description-${album.id}`}
+                            value={descriptionModifiee}
+                            onChange={(event) => setDescriptionModifiee(event.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", gap: 10 }}>
+                        <button type="submit" className="btn btn-primary" disabled={modificationEnCours}>
+                          {modificationEnCours ? "Enregistrement..." : "Enregistrer"}
+                        </button>
+                        <button type="button" className="btn btn-outline" onClick={annulerModification} disabled={modificationEnCours}>
+                          Annuler
+                        </button>
+                      </div>
+                    </form>
+                  )}
 
                   {albumOuvert === album.id && (
                     <div style={{ marginTop: 20, borderTop: "1px solid var(--line)", paddingTop: 20 }}>
