@@ -18,6 +18,17 @@ type Album = {
   photos: Photo[];
 };
 
+function cheminDepuisUrl(url: string): string | null {
+  try {
+    const marqueur = "/storage/v1/object/public/galerie/";
+    const index = url.indexOf(marqueur);
+    if (index === -1) return null;
+    return decodeURIComponent(url.slice(index + marqueur.length).split("?")[0]);
+  } catch {
+    return null;
+  }
+}
+
 export default function GaleriAdmin() {
   const router = useRouter();
   const supabase = createClient();
@@ -29,6 +40,8 @@ export default function GaleriAdmin() {
   const [nouvelleDescription, setNouvelleDescription] = useState("");
   const [creation, setCreation] = useState(false);
   const [uploadEnCours, setUploadEnCours] = useState<string | null>(null);
+  const [photoSelectionnee, setPhotoSelectionnee] = useState<Photo | null>(null);
+  const [imagesEnErreur, setImagesEnErreur] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     verifierAccesEtCharger();
@@ -57,10 +70,16 @@ export default function GaleriAdmin() {
   }
 
   async function chargerAlbums() {
-    const { data: albumsData } = await supabase
+    const { data: albumsData, error: albumsError } = await supabase
       .from("albums")
       .select("id, titre, description")
       .order("cree_le", { ascending: false });
+
+    if (albumsError) {
+      console.error("Impossible de charger les albums :", albumsError);
+      setAlbums([]);
+      return;
+    }
 
     if (!albumsData) {
       setAlbums([]);
@@ -104,6 +123,18 @@ export default function GaleriAdmin() {
     );
     if (!confirmation) return;
 
+    const { data: photos } = await supabase
+      .from("photos")
+      .select("url")
+      .eq("album_id", id);
+    const chemins = (photos ?? [])
+      .map((photo) => cheminDepuisUrl(photo.url))
+      .filter((chemin): chemin is string => Boolean(chemin));
+    if (chemins.length > 0) {
+      const { error: stockageError } = await supabase.storage.from("galerie").remove(chemins);
+      if (stockageError) alert("Erreur lors de la suppression des fichiers : " + stockageError.message);
+    }
+
     const { error } = await supabase.from("albums").delete().eq("id", id);
     if (error) alert("Erreur : " + error.message);
     await chargerAlbums();
@@ -113,10 +144,18 @@ export default function GaleriAdmin() {
     setUploadEnCours(albumId);
     try {
       for (const file of Array.from(files)) {
-        const chemin = `${albumId}/${Date.now()}-${file.name}`;
+        if (!file.type.startsWith("image/")) {
+          throw new Error(`${file.name} n'est pas une image.`);
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          throw new Error(`${file.name} dépasse la taille maximale de 10 Mo.`);
+        }
+        const extension = file.name.includes(".") ? file.name.split(".").pop()?.toLowerCase() : "jpg";
+        const nom = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension ?? "jpg"}`;
+        const chemin = `${albumId}/${nom}`;
         const { error: uploadError } = await supabase.storage
           .from("galerie")
-          .upload(chemin, file);
+          .upload(chemin, file, { contentType: file.type, cacheControl: "3600", upsert: false });
         if (uploadError) throw uploadError;
 
         const { data } = supabase.storage.from("galerie").getPublicUrl(chemin);
@@ -129,14 +168,23 @@ export default function GaleriAdmin() {
       }
 
       await chargerAlbums();
-    } catch (err: any) {
-      alert("Erreur lors de l'ajout d'une photo : " + err.message);
+    } catch (err: unknown) {
+      alert("Erreur lors de l'ajout d'une photo : " + (err instanceof Error ? err.message : "Erreur inconnue"));
     }
     setUploadEnCours(null);
   }
 
-  async function supprimerPhoto(photoId: string) {
-    const { error } = await supabase.from("photos").delete().eq("id", photoId);
+  async function supprimerPhoto(photo: Photo) {
+    const chemin = cheminDepuisUrl(photo.url);
+    if (chemin) {
+      const { error: stockageError } = await supabase.storage.from("galerie").remove([chemin]);
+      if (stockageError) {
+        alert("Erreur lors de la suppression du fichier : " + stockageError.message);
+        return;
+      }
+    }
+
+    const { error } = await supabase.from("photos").delete().eq("id", photo.id);
     if (error) alert("Erreur : " + error.message);
     await chargerAlbums();
   }
@@ -253,15 +301,23 @@ export default function GaleriAdmin() {
                         <div className="grid-4" style={{ marginTop: 16 }}>
                           {album.photos.map((photo) => (
                             <div key={photo.id} style={{ position: "relative" }}>
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={photo.url}
-                                alt={photo.legende ?? album.titre}
-                                style={{ width: "100%", aspectRatio: "1", objectFit: "cover" }}
-                              />
+                              {imagesEnErreur.has(photo.id) ? (
+                                <div className="grid aspect-square place-items-center rounded-xl bg-blueclubLight/50 px-3 text-center text-xs font-semibold text-[#335A98]">
+                                  Image indisponible
+                                </div>
+                              ) : (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={photo.url}
+                                  alt={photo.legende ?? album.titre}
+                                  onClick={() => setPhotoSelectionnee(photo)}
+                                  onError={() => setImagesEnErreur((precedent) => new Set(precedent).add(photo.id))}
+                                  style={{ width: "100%", aspectRatio: "1", objectFit: "cover", cursor: "pointer", borderRadius: 12 }}
+                                />
+                              )}
                               <button
                                 type="button"
-                                onClick={() => supprimerPhoto(photo.id)}
+                                onClick={() => supprimerPhoto(photo)}
                                 aria-label="Supprimer cette image"
                                 style={{
                                   position: "absolute",
@@ -290,6 +346,51 @@ export default function GaleriAdmin() {
           )}
         </div>
       </section>
+      {photoSelectionnee && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Aperçu de la photo"
+          onClick={() => setPhotoSelectionnee(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 50,
+            display: "grid",
+            placeItems: "center",
+            padding: 20,
+            background: "rgba(0,31,82,0.92)",
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Fermer l'aperçu"
+            onClick={() => setPhotoSelectionnee(null)}
+            style={{
+              position: "absolute",
+              right: 20,
+              top: 20,
+              width: 44,
+              height: 44,
+              border: 0,
+              borderRadius: "50%",
+              background: "#fff",
+              color: "#003185",
+              fontSize: 24,
+              cursor: "pointer",
+            }}
+          >
+            ×
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photoSelectionnee.url}
+            alt={photoSelectionnee.legende ?? "Photo de la galerie"}
+            onClick={(event) => event.stopPropagation()}
+            style={{ maxWidth: "92vw", maxHeight: "85vh", borderRadius: 12, objectFit: "contain" }}
+          />
+        </div>
+      )}
     </main>
   );
 }

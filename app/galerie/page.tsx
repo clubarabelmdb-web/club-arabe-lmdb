@@ -10,25 +10,33 @@ export default function GaleriePage() {
   const supabase = createClient();
   const [albums, setAlbums] = useState<Album[]>([]);
   const [albumOuvert, setAlbumOuvert] = useState<string | null>(null);
+  const [photoSelectionnee, setPhotoSelectionnee] = useState<Photo | null>(null);
+  const [imagesEnErreur, setImagesEnErreur] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     chargerAlbums();
   }, []);
 
   async function chargerAlbums() {
-    const { data: albumsData } = await supabase
+    const { data: albumsData, error: albumsError } = await supabase
       .from("albums")
       .select("id, titre, description")
       .order("cree_le", { ascending: false });
+    if (albumsError) {
+      console.error("Impossible de charger les albums :", albumsError);
+      setAlbums([]);
+      return;
+    }
     if (!albumsData) return setAlbums([]);
 
     const albumsAvecPhotos = await Promise.all(
       albumsData.map(async (album) => {
-        const { data: photos } = await supabase
+        const { data: photos, error: photosError } = await supabase
           .from("photos")
           .select("id, url, legende")
           .eq("album_id", album.id)
           .order("ajoutee_le", { ascending: false });
+        if (photosError) console.error("Impossible de charger les photos :", photosError);
         return { ...album, photos: photos ?? [] };
       })
     );
@@ -55,8 +63,18 @@ export default function GaleriePage() {
               {albums.map((album) => (
                 <article key={album.id} className="overflow-hidden rounded-[24px] border border-blueclubLight bg-white shadow-soft">
                   {album.photos[0] ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={album.photos[0].url} alt={album.titre} className="h-64 w-full object-cover" />
+                    imagesEnErreur.has(album.photos[0].id) ? (
+                      <div className="grid h-64 place-items-center bg-blueclubLight/50 text-sm font-semibold text-[#335A98]">Image indisponible</div>
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={album.photos[0].url}
+                        alt={album.titre}
+                        className="h-64 w-full cursor-pointer object-cover"
+                        onClick={() => setPhotoSelectionnee(album.photos[0])}
+                        onError={() => setImagesEnErreur((precedent) => new Set(precedent).add(album.photos[0].id))}
+                      />
+                    )
                   ) : (
                     <div className="grid h-64 place-items-center bg-blueclubLight/50 text-sm font-semibold text-[#335A98]">Album sans photo</div>
                   )}
@@ -77,8 +95,21 @@ export default function GaleriePage() {
                     {albumOuvert === album.id && album.photos.length > 0 && (
                       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {album.photos.map((photo) => (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img key={photo.id} src={photo.url} alt={photo.legende ?? album.titre} className="aspect-square w-full rounded-xl object-cover" />
+                          imagesEnErreur.has(photo.id) ? (
+                            <div key={photo.id} className="grid aspect-square place-items-center rounded-xl bg-blueclubLight/50 px-3 text-center text-xs font-semibold text-[#335A98]">
+                              Image indisponible
+                            </div>
+                          ) : (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              key={photo.id}
+                              src={photo.url}
+                              alt={photo.legende ?? album.titre}
+                              className="aspect-square w-full cursor-pointer rounded-xl object-cover"
+                              onClick={() => setPhotoSelectionnee(photo)}
+                              onError={() => setImagesEnErreur((precedent) => new Set(precedent).add(photo.id))}
+                            />
+                          )
                         ))}
                       </div>
                     )}
@@ -89,6 +120,32 @@ export default function GaleriePage() {
           )}
         </div>
       </section>
+
+      {photoSelectionnee && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Aperçu de la photo"
+          className="fixed inset-0 z-50 grid place-items-center bg-navyclub/90 p-4"
+          onClick={() => setPhotoSelectionnee(null)}
+        >
+          <button
+            type="button"
+            aria-label="Fermer l'aperçu"
+            className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white text-2xl text-navyclub"
+            onClick={() => setPhotoSelectionnee(null)}
+          >
+            ×
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photoSelectionnee.url}
+            alt={photoSelectionnee.legende ?? "Photo de la galerie"}
+            className="max-h-[85vh] max-w-[92vw] rounded-xl object-contain shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
     </main>
   );
 }

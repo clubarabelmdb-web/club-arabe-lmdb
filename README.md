@@ -40,7 +40,10 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=xxxxxxxxxxxx
 
 1. Dans Supabase, va dans **Storage > New bucket**.
 2. Crée un bucket nommé exactement `photos-membres`, et coche **Public bucket**.
-3. (Optionnel) Crée un second bucket `galerie` pour les photos d'activités.
+3. Crée un second bucket `galerie`, coche **Public bucket**, puis exécute
+   `supabase/galerie_storage.sql` dans le SQL Editor. Ce script garantit que les
+   images peuvent être lues publiquement et ne peuvent être ajoutées ou supprimées
+   que par un administrateur authentifié.
 
 ## 5. Créer ton premier compte administrateur
 
@@ -56,6 +59,20 @@ values ('UID-COPIÉ-ICI', 'Ton Nom', 'super_admin');
 
 5. Tu peux maintenant te connecter sur `/admin` avec cet e-mail et ce mot de
    passe.
+
+### Cartes officielles des membres
+
+Pour une base Supabase déjà en service, exécute `supabase/member_cards.sql`
+dans **SQL Editor avant de déployer le code des cartes**. Cette migration
+ajoute les jetons QR privés, le consentement photo et le journal des actions,
+et rend la validation d’inscription idempotente. Le numéro conserve le format
+existant `CA-LMDB-####`; aucun nouveau préfixe n’est adopté.
+
+Configure `NEXT_PUBLIC_SITE_URL` avec l’URL publique exacte du site afin que les
+QR codes pointent vers `/verification-membre/<jeton>`. La page publique ne
+révèle la photo que si le membre a expressément autorisé sa publication. La clé
+`SUPABASE_SERVICE_ROLE_KEY` reste une variable serveur et ne doit jamais être
+préfixée par `NEXT_PUBLIC_`.
 
 Pour une base de données déjà installée, exécute également
 `supabase/administrateurs.sql` dans le SQL Editor de Supabase. Une fois connecté
@@ -88,7 +105,9 @@ usage unique permettant au membre de choisir lui-même son mot de passe.
    redéploie.
 3. Dans Supabase, ouvre **Authentication > URL Configuration** et autorise
    `https://club-arabe-lmdb.vercel.app/membre/definir-mot-de-passe` dans
-   **Redirect URLs**.
+   **Redirect URLs**. Ajoute aussi
+   `https://club-arabe-lmdb.vercel.app/membre/definir-mot-de-passe?destination=admin`
+   pour la récupération du mot de passe administrateur.
 4. Pour une base déjà installée, exécute
    `supabase/email_activation_security.sql` dans le **SQL Editor**. Cela retire
    l’insertion anonyme et les appels publics aux fonctions de validation; les
@@ -100,6 +119,12 @@ formulaire l’indique; les détails techniques sont disponibles dans les journa
 Vercel. Depuis l’onglet Membres, un administrateur peut renvoyer le lien
 d’activation.
 
+Depuis `/admin`, le lien « Mot de passe oublié ? » envoie un e-mail de
+récupération vers le formulaire de définition du mot de passe administrateur.
+Utilise ce lien plutôt que l’envoi de récupération depuis le tableau de bord
+Supabase, qui peut rediriger vers la page d’accueil publique selon sa
+configuration.
+
 Une adresse e-mail déjà liée à une fiche membre ou à une demande en attente ne
 peut pas servir à une nouvelle inscription. Pour permettre une nouvelle
 inscription, un administrateur doit supprimer la fiche membre depuis le tableau
@@ -108,6 +133,17 @@ de bord; cette action supprime également son compte d’accès.
 La publication d’une nouvelle actualité ou activité envoie une notification aux
 adresses des membres actifs. Les destinataires sont en copie cachée; les
 publications existantes ne sont pas envoyées rétroactivement.
+
+## Référencement Google
+
+Après le déploiement, le site fournit `/robots.txt` et `/sitemap.xml` pour aider
+les moteurs de recherche à explorer les pages publiques. Les espaces admin,
+membre et les routes API sont exclus de l’indexation.
+
+Pour accélérer l’indexation, ajoute `https://club-arabe-lmdb.vercel.app` dans
+Google Search Console, vérifie la propriété, puis soumets
+`https://club-arabe-lmdb.vercel.app/sitemap.xml`. L’apparition dans Google peut
+prendre plusieurs jours et n’est pas garantie par le simple envoi du sitemap.
 
 Les assistants IA utilisent l'API Gemini. Pour les activer, crée
 une clé API dans Google AI Studio puis ajoute-la dans les variables
